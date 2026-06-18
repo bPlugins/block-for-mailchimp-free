@@ -1,0 +1,9 @@
+# popup lightbox mailcollection 
+# Form-1 icon change option dite hobe
+
+New Feature 
+* New placement layout modal feature added;
+* 
+
+
+

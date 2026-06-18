@@ -1,0 +1,365 @@
+$primaryColor: #4527a4;
+
+// Custom
+.bdbNowEditing {
+	outline: 2px solid $primaryColor;
+}
+
+.mcbPanelBody {
+	.components-base-control__field {
+		flex-direction: column;
+	}
+
+	.configHelp {
+		display: flex;
+		column-gap: 10px;
+		align-items: end;
+		justify-content: space-between;
+
+		a {
+			text-decoration: none;
+			font-size: 12px;
+			font-weight: 500;
+			background-color: #4527a4;
+			color: #fff;
+			display: inline-block;
+			box-sizing: border-box;
+			padding: 5px 10px;
+		}
+	}
+
+	.mcbInputControl {
+		width: 100%;
+
+		.components-flex {
+			width: 100%;
+
+			.components-input-control__container {
+				width: 100%;
+			}
+		}
+	}
+
+	.apiBtn {
+		height: 31px;
+		border: 1px solid #4527a4;
+		font-size: 14px;
+		padding: 2px 3px;
+		color: #000;
+		width: 150px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: 15px;
+	}
+}
+
+.mcbWar {
+
+	padding: 10px 0px;
+
+	h2 {
+		font-size: 20px;
+		font-weight: 400;
+		color: #000;
+		margin: 0px;
+		margin-bottom: 10px;
+	}
+
+
+	button {
+		border: 1px solid #4527a4 !important;
+		box-shadow: 1px 1px 0px 1px #4527a4 !important;
+		padding: 5px 10px !important;
+		border-radius: 3px !important;
+		font-size: 14px !important;
+		text-decoration: none !important;
+		color: #000;
+		cursor: pointer;
+	}
+}
+
+.mcbLoading {
+	text-align: center;
+}
+
+.mcbNotice,
+.mcbWar {
+	background: #00000017;
+	padding: 50px;
+	border-radius: 4px;
+	box-shadow: 1px 1px 2px 1px #0000002e;
+
+	h2 {
+		margin: 0px !important;
+		font-size: 18px !important;
+		font-weight: 400 !important;
+		padding: 10px 0px !important;
+		background: #ffccba !important;
+		color: #d63503;
+		text-align: center !important;
+
+		a {
+			font-size: 18px;
+			font-weight: 500;
+			cursor: pointer;
+			margin-left: 5px;
+			color: #4527a4;
+			text-decoration: underline;
+		}
+	}
+
+	.configHelp {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 15px;
+		margin-top: 10px;
+
+		.mcbInputControl {
+			width: 70%;
+		}
+
+		input {
+			min-height: 36px !important;
+			width: 100% !important;
+		}
+
+		button {
+			width: 30%;
+			height: 34px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+		}
+	}
+
+	.components-base-control {
+
+		label {
+			font-size: 14px !important;
+
+		}
+	}
+
+}
+
+.mcbConfigApiKey {
+	button {
+		border: 1px solid #4527a4 !important;
+		box-shadow: 1px 1px 0px 1px #4527a4 !important;
+		padding: 5px 10px !important;
+		border-radius: 3px !important;
+		font-size: 14px !important;
+		text-decoration: none !important;
+		color: #000;
+		cursor: pointer;
+		margin-bottom: 15px;
+	}
+}
+
+.themeAlign.m0 {
+	margin: 0;
+}
+
+.mcbAuthorization {
+	.mcbAuthBtn {
+		border: 1px solid #4527a4;
+		font-size: 14px;
+		font-weight: 500;
+		padding: 5px 10px;
+		margin: 0;
+		border-radius: 3px;
+		color: #4527a4;
+
+		&:hover {
+			color: #000;
+		}
+
+		&:focus {
+			box-shadow: none;
+			outline: none;
+		}
+	}
+}
+
+
+.authorizationBtn {
+	background: rgba(0, 0, 0, 0.0901960784);
+	padding: 15px 0px;
+	border-radius: 3px;
+	text-align: center;
+
+	.buttonAuth {
+		color: #000;
+		font-size: 16px;
+		font-weight: 500;
+		display: flex;
+		padding: 8px 18px;
+		border-radius: 2px;
+		text-align: center;
+		align-items: center;
+		justify-content: center;
+
+		.content {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 5px;
+			background: #ffccba;
+			padding: 6px 28px;
+			cursor: pointer;
+
+			.text {}
+
+			.icon {
+				display: flex;
+				align-items: center;
+			}
+		}
+	}
+}
+
+
+
+.wp-block-mcb-mailchimp {
+
+	.mcbMailChimp {
+		.modalArea.modalAreaFBottom {
+			.allForms {
+				position: fixed;
+				bottom: 4%;
+				right: 16%;
+				margin: 0 auto;
+				z-index: 99999;
+			}
+		}
+	}
+
+
+
+
+	.clipBtnWrapper {
+		text-align: center;
+		margin-bottom: 30px;
+
+		p {
+			font-size: 18px;
+			font-weight: 500;
+		}
+
+		button {
+			border: none;
+			background: rgb(69, 39, 164);
+			color: rgb(255, 255, 255);
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			font-size: 15px;
+			padding: 10px;
+			border-radius: 5px;
+			cursor: pointer;
+			transition: 0.3s;
+
+			&:hover {
+				background: rgb(69, 39, 164);
+				color: rgb(255, 255, 255);
+			}
+		}
+	}
+
+}
+
+.noticePatter {
+	text-align: center;
+	padding: 5px 5px;
+	background: red;
+	color: #fff;
+	margin-top: 13px !important;
+	margin-bottom: 8p
+}
+
+
+.mcbPatters {
+	position: relative;
+	margin-bottom: 5px;
+
+	img {}
+
+	.overlyButton {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		transition: 0.3s;
+		background-color: #1e1b1b94;
+
+		button {
+			border: none;
+			font-size: 12px;
+			border-radius: 2px;
+			padding: 4px 15px;
+			font-weight: 500;
+			text-transform: uppercase;
+			cursor: pointer;
+			transition: 0.3s;
+
+			&:hover {
+				color: #fff;
+				background-color: #007cba;
+				transition: 0.3s;
+
+			}
+		}
+	}
+
+	&:hover .overlyButton {
+		opacity: 1;
+		transition: 0.3s;
+	}
+}
+
+.labelPro {
+	padding: 0px 5px;
+	border-radius: 5px;
+	color: #fff;
+	background-color: #4527a4;
+}
+
+.bpNotice {
+	display: flex;
+
+	font-size: 14px;
+
+	svg {
+		flex-basis: 20%;
+
+	}
+}
+
+.bplAboutProModal {
+	ul {
+		.item {
+
+			svg {
+				margin-right: 10px;
+			}
+
+			font-size: 15px;
+			font-weight: 500;
+			display: flex;
+			align-items: center;
+			margin-bottom: 8px;
+
+			b {
+				margin-right: 8px;
+			}
+		}
+	}
+}
