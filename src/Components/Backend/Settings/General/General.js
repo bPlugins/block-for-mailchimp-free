@@ -1,18 +1,18 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, RangeControl, __experimentalNumberControl as NumberControl, PanelRow } from '@wordpress/components';
+import { PanelBody, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, PanelRow } from '@wordpress/components';
 
-import { Label, HelpPanel, BtnGroup, InlineDetailMediaUpload, Notice } from '../../../../../../bpl-tools/Components';
-import { BControlPro, SelectControlPro } from '../../../../../../bpl-tools/ProControls';
-import options, { aligns, cacheTypeOpt, placementOpt } from '../../../../utils/options';
+import { Label, HelpPanel, BtnGroup, Notice } from '../../../../../../bpl-tools/Components';
+import options, { aligns, placementOpt } from '../../../../utils/options';
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options';
 import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
-import { checkTheme, checkLayout } from '../../../../utils/functions';
+import { checkTheme, checkLayout, adminUrl } from '../../../../utils/functions';
 import { notice } from '../../../../utils/icons';
+import { AdvertiseCard } from '../../../../../../bpl-tools/ProControls';
 
 
-const General = ({ isPremium, setIsProModalOpen, setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, brandLogo, inputLabel, layout, themeWidthDevice, setThemeWidthDevice }) => {
+const General = ({ setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, inputLabel, layout, themeWidthDevice, setThemeWidthDevice }) => {
 
-    const { placement, popupTimeOut, cacheTimeType, cacheTime } = layout;
+    const { placement } = layout;
 
     return <>
         <HelpPanel slug="block-for-mailchimp" docsLink="https://bplugins.com/docs/mailchimp-block" />
@@ -120,6 +120,8 @@ const General = ({ isPremium, setIsProModalOpen, setAttributes, updateObject, au
 
             <Notice status='premium' isIcon={true}>{__('More themes and design options are available in the Premium version.', 'block-for-mailchimp')}</Notice>
         </PanelBody>
+
+        <AdvertiseCard planLink={adminUrl()} />
     </>
 
 }

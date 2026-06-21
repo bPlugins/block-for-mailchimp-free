@@ -109,6 +109,9 @@ if ( function_exists( 'mcb_fs' ) ) {
                 'type'              => 'string',
                 'default'           => '',
                 'sanitize_callback' => 'sanitize_text_field',
+                'auth_callback'     => function() {
+                    return current_user_can( 'manage_options' );
+                },
             ) );
         }
 
@@ -141,6 +144,7 @@ if ( function_exists( 'mcb_fs' ) ) {
         }
 
         public function onInit() {
+            load_plugin_textdomain( 'block-for-mailchimp', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
             register_block_type( __DIR__ . '/build' );
         }
     }

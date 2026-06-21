@@ -19,13 +19,12 @@ const Settings = ({ attributes, setAttributes, audienceOpt, updateObject }) => {
 
 	const [themeWidthDevice, setThemeWidthDevice] = useState('desktop');
 	const [isProModalOpen, setIsProModalOpen] = useState(false);
-	const isPremium = Boolean(mcbpipecheck ?? false);
 
 	// General Props
-	const generalProps = { isPremium, setIsProModalOpen, setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, brandLogo, inputLabel, layout, themeWidthDevice, setThemeWidthDevice };
+	const generalProps = { setIsProModalOpen, setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, brandLogo, inputLabel, layout, themeWidthDevice, setThemeWidthDevice };
 
 	// Style Props
-	const styleProps = { themeWidthDevice, setThemeWidthDevice, updateObject, isPremium, setIsProModalOpen, setAttributes, elements, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, popupBtn, form4LeftImage, inputLabel, layout, closeBtn, titleMargin, descMargin, btnMargin, modal, imgArea }
+	const styleProps = { themeWidthDevice, setThemeWidthDevice, updateObject, setIsProModalOpen, setAttributes, elements, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, popupBtn, form4LeftImage, inputLabel, layout, closeBtn, titleMargin, descMargin, btnMargin, modal, imgArea }
 
 	return <>
 		<InspectorControls>

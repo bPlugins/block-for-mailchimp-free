@@ -5,7 +5,7 @@ Tags: block, mailchimp, email, marketing, newsletter
 Requires at least: 6.5
 Tested up to: 7.0
 Stable tag: 1.1.15
-Requires PHP: 7.1
+Requires PHP: 7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -399,7 +399,7 @@ Please report security bugs found in the source code of the MailChimp Block plug
 == Source Code ==
 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**BSlider on GitHub**](https://github.com/bPlugins/bslider-free)
+[**Block for Mailchimp on GitHub**](https://github.com/bPlugins/block-for-mailchimp-free) 
 
 = Font Awesome = 
 * **Source:** https://fontawesome.com/

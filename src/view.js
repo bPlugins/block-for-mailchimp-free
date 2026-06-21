@@ -9,13 +9,16 @@ import escapeHTML from './escapeHTML';
 document.addEventListener("DOMContentLoaded", () => {
   const allBlockDirectory = document.querySelectorAll(".wp-block-mcb-mailchimp");
   allBlockDirectory.forEach((directory) => {
-    const attributes = JSON.parse(directory?.dataset?.attributes);
+    // S-10: Wrap JSON.parse in try/catch to prevent frontend crash on malformed data
+    let attributes;
+    try {
+      attributes = JSON.parse(directory?.dataset?.attributes);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('MCB: Invalid block data', e);
+      return;
+    }
     const isPremium = Boolean(directory?.dataset?.mcbpipecheck ?? false);
-    // const dataInfo = directory?.dataset?.mcbinfo || "{}";
-
-    // if (!key && !apiKey || !audienceId) {
-    // 	return <span> </span>
-    // }
 
     createRoot(directory).render(
       <>

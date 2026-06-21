@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { __ } from '@wordpress/i18n';
 
 const ClipBoard = ({ shortcode }) => {
     const [hasCopied, setHasCopied] = useState(false);
@@ -21,6 +22,7 @@ const ClipBoard = ({ shortcode }) => {
             setHasCopied(true);
             setTimeout(() => setHasCopied(false), 2000);
         } catch (err) {
+            // eslint-disable-next-line no-console
             console.error("Failed to copy:", err);
         }
     };
@@ -29,11 +31,10 @@ const ClipBoard = ({ shortcode }) => {
         <section className="clipBoard">
             <div className="clipBtnWrapper">
                 <p>
-                    Copy this shortcode and paste it into your post, page, or text widget
-                    content
+                    {__('Copy this shortcode and paste it into your post, page, or text widget content', 'block-for-mailchimp')}
                 </p>
                 <button onClick={handleCopy}>
-                    {hasCopied ? "Copied Shortcode!" : shortcode}
+                    {hasCopied ? __('Copied Shortcode!', 'block-for-mailchimp') : shortcode}
                 </button>
             </div>
         </section>

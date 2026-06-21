@@ -279,7 +279,7 @@
 			"type": "object",
 			"default": {
 				"color": "#fff",
-				"bg": "##2355f2"
+				"bg": "#2355f2"
 			}
 		},
 		"btnMargin": {

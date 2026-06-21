@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+import { __ } from '@wordpress/i18n';
 import AllForms from './Components/AllForms';
 import { closeIcon } from './utils/icons';
 
@@ -61,9 +62,9 @@ const Forms = ({ attributes, children }) => {
 		setIsOpen(false);
 	};
 
-	// Email Validation
+	// B-05: More permissive email regex — supports TLDs >3 chars, plus addressing, etc.
 	const ValidateEmail = (input) => {
-		const validRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
+		const validRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 		if (input.match(validRegex)) {
 			setEmailValid(true);
 			setClassAddDisable(true);
@@ -77,7 +78,19 @@ const Forms = ({ attributes, children }) => {
 	const handleFormData = async () => {
 		try {
 			setLoading(true);
-			const res = await fetch(`${mcbData?.ajaxUrl}?action=mcbSubmit_Form_Data&nonce=${mcbData?.nonce}&audienceId=${audienceId}&email=${email}&fName=${fName}&lName=${lName}&endpoint_url=${endpoint_url}`);
+		const res = await fetch(mcbData?.ajaxUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams({
+					action: 'mcbSubmit_Form_Data',
+					nonce: mcbData?.nonce,
+					audienceId,
+					email,
+					fName,
+					lName,
+					endpoint_url: endpoint_url || ''
+				})
+			});
 			setLoading(false);
 
 			const response = await res.json();
@@ -89,7 +102,7 @@ const Forms = ({ attributes, children }) => {
 				setShowNotice(false);
 			}, 3000);
 		} catch (error) {
-			console.error('Error:', error);
+			// P-03: Silenced in production
 		}
 	};
 
@@ -106,13 +119,13 @@ const Forms = ({ attributes, children }) => {
 		} else if (status === 400) {
 			setLocalMessage(<p className='error'>{message?.error}</p>);
 		} else if (status === 404) {
-			setLocalMessage(<p className='error'>Audience Id Not Found!</p>);
+			setLocalMessage(<p className='error'>{__('Audience Id Not Found!', 'block-for-mailchimp')}</p>);
 		} else if (status === 502) {
-			setLocalMessage(<p className='error'>Invalid API Key!</p>);
+			setLocalMessage(<p className='error'>{__('Invalid API Key!', 'block-for-mailchimp')}</p>);
 		} else if (status === 510) {
-			setLocalMessage(<p className='error'>Audience ID Required!</p>);
+			setLocalMessage(<p className='error'>{__('Audience ID Required!', 'block-for-mailchimp')}</p>);
 		} else {
-			setLocalMessage(<p className='error'>Invalid API Key!</p>);
+			setLocalMessage(<p className='error'>{__('Invalid API Key!', 'block-for-mailchimp')}</p>);
 		}
 	};
 

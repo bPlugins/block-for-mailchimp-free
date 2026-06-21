@@ -6,7 +6,16 @@ import { dashboardInfo } from './utils/data';
 
 document.addEventListener('DOMContentLoaded', () => {
     const dashboardEl = document.getElementById('mcbDashboard');
-    const info = JSON.parse(dashboardEl.dataset.info);
+    if (!dashboardEl) return;
+
+    let info;
+    try {
+        info = JSON.parse(dashboardEl.dataset.info);
+    } catch (e) {
+        // eslint-disable-next-line no-console
+        console.error('MCB: Invalid dashboard data', e);
+        return;
+    }
 
     createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
 

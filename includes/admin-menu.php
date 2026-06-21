@@ -10,6 +10,10 @@ if(!class_exists('MCBAdminMenu')) {
         }
 
         public function adminEnqueueScripts($hook) {
+            // WP-01: Only load on our own admin page (Demo & Help submenu)
+            if ( 'block-for-mailchimp_page_mcb' !== $hook ) {
+                return;
+            }
             wp_enqueue_style( 'mcb-admin-dashboard', MCB_DIR . 'build/admin-dashboard.css', [], MCB_PLUGIN_VERSION );
             wp_enqueue_script( 'mcb-admin-dashboard', MCB_DIR . 'build/admin-dashboard.js', [ 'react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n" ], MCB_PLUGIN_VERSION, true );
             wp_set_script_translations( 'mcb-admin-dashboard', 'block-for-mailchimp', MCB_DIR_PATH . 'languages' );   
@@ -22,7 +26,7 @@ if(!class_exists('MCBAdminMenu')) {
                 __('Demo & Help', 'block-for-mailchimp'),
                 'manage_options',
                 'mcb',
-                [$this, 'bsbHelpPage'],
+                [$this, 'bsbHelpPage']
             );   
         }
 

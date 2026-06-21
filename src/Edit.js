@@ -24,9 +24,6 @@ const Edit = props => {
 	const { placement } = layout;
 	const { apiKey, audienceId } = config;
 
-	// if (preview) {
-	// 	return <h1>Bangladesh</h1>;
-	// }
 
 
 	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
@@ -44,20 +41,35 @@ const Edit = props => {
 	// get Audience Id 
 	const getAudienceId = async () => {
 		try {
-			await fetch(`${mcbAudienceId?.ajaxUrl}?action=mcbSubmit_Form_AudienceId&nonce=${mcbAudienceId?.nonce}&apiKey=${key || apiKey}`).then(res => res.json()).then(data => {
+			await fetch(mcbAudienceId?.ajaxUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams({
+					action: 'mcbSubmit_Form_AudienceId',
+					nonce: mcbAudienceId?.nonce,
+					apiKey: key || apiKey
+				})
+			}).then(res => res.json()).then(data => {
 				const list = JSON.parse(data).data.lists;
 				setAudienceList(list);
 			});
 		} catch (error) {
-			// eslint-disable-next-line no-console
-			console.error('Error:', error);
+			// P-03: Silenced in production
 		}
 	}
 
 	const getAudienceList = async () => {
 
 		try {
-			await fetch(`${mcbAudienceList?.ajaxUrl}?action=mcbAudienceList&nonce=${mcbAudienceList?.nonce}&accessToken=${accessToken}`).then(res => res.json()).then(data => {
+			await fetch(mcbAudienceList?.ajaxUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams({
+					action: 'mcbAudienceList',
+					nonce: mcbAudienceList?.nonce,
+					accessToken: accessToken
+				})
+			}).then(res => res.json()).then(data => {
 
 				const endpoint_url = data.data.endpoint_url;
 				const { lists } = data.data;
@@ -65,19 +77,18 @@ const Edit = props => {
 				setAudienceList(lists);
 			});
 		} catch (error) {
-			console.error('Error:', error);
+			// P-03: Silenced in production
 		}
 	}
 
-	// Event Key 
+	// P-04: Add cleanup function for event listener
 	useEffect(() => {
-		window.addEventListener('mcbEvent', () => {
-			fetchData();
-		});
+		const handler = () => fetchData();
+		window.addEventListener('mcbEvent', handler);
 		if (!isLoading) {
 			setMcbData(data);
 		}
-
+		return () => window.removeEventListener('mcbEvent', handler);
 	}, [isLoading, key]);
 
 	useEffect(() => {

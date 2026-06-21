@@ -1,4 +1,8 @@
 
+export const adminUrl = () => {
+    return window.location.origin + '/wp-admin/edit.php?post_type=block-for-mailchimp&page=mcb#/pricing';
+}
+
 export const getBoxValue = object => Object.values(object).join(' ');
 
 export const generateString = (length) => {
@@ -143,20 +147,4 @@ export const checkLayout = (layout, theme) => {
         }
     }
 
-}
-
-// Email Validation
-export const ValidateEmail = (setEmailValid, setClassAddDisable, input) => {
-    var validRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
-    if (input.match(validRegex)) {
-        setEmailValid(true);
-        setClassAddDisable(true);
-    } else {
-        setEmailValid(false);
-        setClassAddDisable(false);
-    }
-}
-
-export const adminUrl = () => {
-    return window.location.origin + '/wp-admin/tools.php?page=block-for-mailchimp#/pricing';
 }

@@ -1,13 +1,9 @@
 
-
 import { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-
-const { PanelBody, Button } = wp.components;
-
+import { PanelBody, Button } from '@wordpress/components';
 import { registerPlugin } from '@wordpress/plugins';
-import { PluginSidebar, PluginSidebarMoreMenuItem } from '@wordpress/edit-post';
-
+import { PluginSidebar, PluginSidebarMoreMenuItem } from '@wordpress/editor';
 
 import useWPOptionMutation from './hooks/useWPOptionMutation';
 import useWPOptionQuery from './hooks/useWPOptionQuery';
@@ -20,16 +16,10 @@ const mcbEvent = new CustomEvent('mcbEvent');
 const RenderPlugin = () => {
 
     const [mcbData, setMcbData] = useState({});
-    const { key = '', accessToken } = mcbData || {}; ``
+    const { key = '', accessToken } = mcbData || {};
 
     const { data: firstData = {}, fetchData, isLoading: loadingOnGet } = useWPOptionQuery('mcb-email-collect');
     const { isLoading: loadingOnSet, saveData } = useWPOptionMutation('mcb-email-collect', { dataType: 'object' });
-
-
-    // useEffect(() => {
-    //     setMcbData({});
-    //     saveData({});
-    // }, []);
 
     // Get first data
     useEffect(() => {
@@ -38,26 +28,17 @@ const RenderPlugin = () => {
         }
     }, [loadingOnGet]);
 
-    // Save to database
-    // const onSaveData = () => {
-    //     if (!loadingOnSet) {
-    //         saveData(mcbData);
-    //         // clearCache();
-    //     }
-    // }
-
     useEffect(() => {
         if (!loadingOnSet) {
             window.dispatchEvent(mcbEvent);
         }
     }, [loadingOnSet]);
 
-    // Event Key 
+    // P-04: Add cleanup function for event listener
     useEffect(() => {
-        window.addEventListener('mcbEventOnEdit', () => {
-            fetchData();
-        });
-
+        const handler = () => fetchData();
+        window.addEventListener('mcbEventOnEdit', handler);
+        return () => window.removeEventListener('mcbEventOnEdit', handler);
     }, []);
 
     const unAuthorized = () => {
@@ -70,11 +51,6 @@ const RenderPlugin = () => {
 
         <PluginSidebar className='bPlPluginSidebar' name='mcb-mailchimp' title={__('MailChimp', 'block-for-mailchimp')}>
             <PanelBody className='bPlPanelBody mcbPanelBody' title={__('Connection', 'block-for-mailchimp')} initialOpen={true}>
-                {/* <div className="configHelp">
-                    <InputControl className="mcbInputControl" value={key} onChange={val => { setMcbData({ ...mcbData, key: val }); }} />
-                    <a href="https://bplugins.com/docs/mailchimp-block/api-key" target='_blank' rel='noreferrer'>Help</a>
-                </div> */}
-                {/* <Button className='apiBtn' disabled={loadingOnSet} onClick={onSaveData} >{__('Save Information', 'block-for-mailchimp')}</Button> */}
 
                 <div className='mcbAuthorization mt15'>
                     {accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
@@ -82,7 +58,15 @@ const RenderPlugin = () => {
                         const url = `https://api.bplugins.com/mailchimp-auth/?state=${state}`
 
                         mcb_prompt(url, 670, 520, function () {
-                            fetch(`${mcbAccessToken?.ajaxUrl}?action=mcb_get_access_token&state=${state}&nonce=${mcbAccessToken?.nonce}`).then(res => res.json()).then((data) => {
+                            fetch(mcbAccessToken?.ajaxUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                body: new URLSearchParams({
+                                    action: 'mcb_get_access_token',
+                                    state: state,
+                                    nonce: mcbAccessToken?.nonce
+                                })
+                            }).then(res => res.json()).then((data) => {
                                 const { access_token } = JSON.parse(data?.data?.body);
                                 setMcbData({ ...mcbData, key: '', accessToken: access_token });
                                 saveData({ ...mcbData, key: '', accessToken: access_token });
