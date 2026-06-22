@@ -1,8 +1,8 @@
 <?php
 if (!defined('ABSPATH')) {exit;}
 
-if(!class_exists('MCB_Mailchimp_Api')) { 
-    class MCB_Mailchimp_Api
+if(!class_exists('BPBFM_Mailchimp_API')) {
+    class BPBFM_Mailchimp_API
     {
 
         public function __construct()
@@ -266,5 +266,5 @@ if(!class_exists('MCB_Mailchimp_Api')) {
             }
         }
     }
-    new MCB_Mailchimp_Api();
+    new BPBFM_Mailchimp_API();
 }

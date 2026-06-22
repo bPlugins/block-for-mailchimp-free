@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Block for Mailchimp – Add Email Subscription Forms and Collect Leads
  * Description: Connect your MailChimp with your WordPress.
- * Version: 1.1.15
+ * Version: 1.1.16
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv2 or later
@@ -13,20 +13,20 @@
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
-if ( function_exists( 'mcb_fs' ) ) {
-    mcb_fs()->set_basename( false, __FILE__ );
+if ( function_exists( 'bpbfm_fs' ) ) {
+    bpbfm_fs()->set_basename( false, __FILE__ );
 } else {
     // Constant
-    define( 'MCB_PLUGIN_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.1.15' ) );
-    define( 'MCB_DIR', plugin_dir_url( __FILE__ ) );
-    define( 'MCB_DIR_PATH', plugin_dir_path( __FILE__ ) );
-    define( 'MCB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
+    define( 'BPBFM_PLUGIN_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.1.16' ) );
+    define( 'BPBFM_DIR', plugin_dir_url( __FILE__ ) );
+    define( 'BPBFM_DIR_PATH', plugin_dir_path( __FILE__ ) );
+    define( 'BPBFM_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
     
-    if ( !function_exists( 'mcb_fs' ) ) {
+    if ( !function_exists( 'bpbfm_fs' ) ) {
         // Create a helper function for easy SDK access.
-        function mcb_fs() {
-            global $mcb_fs;
-            if ( !isset( $mcb_fs ) ) {
+        function bpbfm_fs() {
+            global $bpbfm_fs;
+            if ( !isset( $bpbfm_fs ) ) {
                 // Include Freemius SDK.
                  
                     require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
@@ -43,15 +43,15 @@ if ( function_exists( 'mcb_fs' ) ) {
                         'support'        => false,
                     ),
                 );
-                $mcb_fs =  fs_lite_dynamic_init( $mcbConfig );
+                $bpbfm_fs =  fs_lite_dynamic_init( $mcbConfig );
             }
-            return $mcb_fs;
+            return $bpbfm_fs;
         }
 
         // // Init Freemius.
-        mcb_fs();
+        bpbfm_fs();
         // Signal that SDK was initiated.
-        do_action( 'mcb_fs_loaded' );
+        do_action( 'bpbfm_fs_loaded' );
     }
      
 
@@ -84,7 +84,6 @@ if ( function_exists( 'mcb_fs' ) ) {
             require_once plugin_dir_path( __FILE__ ) . '/mailchimp/API.php';
             require_once plugin_dir_path( __FILE__ ) . '/includes/admin-menu.php';
             require_once plugin_dir_path( __FILE__ ) . '/shortCode.php';
-            
         }
 
         // Extending row meta
@@ -138,13 +137,12 @@ if ( function_exists( 'mcb_fs' ) ) {
         public function adminEnqueueScripts( $hook ) {
             global $post_type;
             if ( $post_type == "mailchimp-block" ) {
-                wp_enqueue_style( 'mcbAdmin', MCB_ASSETS_DIR . 'css/admin.css', [], MCB_PLUGIN_VERSION);
-                wp_enqueue_script( 'mcbAdmin', MCB_ASSETS_DIR . 'js/admin.js', ['wp-i18n'], MCB_PLUGIN_VERSION,true);
+                wp_enqueue_style( 'mcbAdmin', BPBFM_ASSETS_DIR . 'css/admin.css', [], BPBFM_PLUGIN_VERSION);
+                wp_enqueue_script( 'mcbAdmin', BPBFM_ASSETS_DIR . 'js/admin.js', ['wp-i18n'], BPBFM_PLUGIN_VERSION,true);
             }
         }
 
         public function onInit() {
-            load_plugin_textdomain( 'block-for-mailchimp', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
             register_block_type( __DIR__ . '/build' );
         }
     }

@@ -35,8 +35,7 @@ const options = {
 
 	generalStyleTabs: [
 		{ name: 'general', title: __('General', 'block-for-mailchimp') },
-		{ name: 'style', title: __('Style', 'block-for-mailchimp') },
-		{ name: 'patterns', title: __('Patterns', 'block-for-mailchimp') }
+		{ name: 'style', title: __('Style', 'block-for-mailchimp') }
 	],
 
 	pxUnit: (def = 0) => ({ value: 'px', label: 'px', default: def }),

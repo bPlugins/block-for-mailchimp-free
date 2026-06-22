@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) {exit;}
-if(!class_exists("MCB_Custom_Post")) {
-	class MCB_Custom_Post {
+if(!class_exists("BPBFM_Custom_Post")) {
+	class BPBFM_Custom_Post {
 		public $post_type = 'block-for-mailchimp';
 		
 		public function __construct(){
@@ -121,5 +121,5 @@ if(!class_exists("MCB_Custom_Post")) {
 		}
 	 
 	}
-	new MCB_Custom_Post();
+	new BPBFM_Custom_Post();
 }
