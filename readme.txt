@@ -218,26 +218,16 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 
 == Screenshots ==
 
-1. Settings
-2. Default
-3. Theme One
-4. Theme Two
-5. Theme Three
-6. Default theme Customize
-7. Theme One Customize
-8. Theme Two Customize
-9. Theme Three Customize
-10. Floating Top (Pro)
-11. Form 8 Customization (Pro)
-12. Form 9 Customization (Pro)
-13. Form 10 Customizable (Pro)
-14. Form 1 Customization
-15. Form Popup Design
-16. Floating Top Design (Pro)
-17. Form 4 Default Design (Pro)
-18. Form 5 Default Design (Pro)
-19. Form 5 Customization (Pro)
-20. Form 6 Default Design (Pro)
+1. Default theme on the front end.
+2. Theme 1, with the email icon.
+3. Theme 2.
+4. Theme 3, with first and last name side by side.
+5. Modal placement: the form opens in a popup when the visitor clicks the button.
+6. Block settings in the editor: show or hide the icon, title and description.
+7. Style settings: form background, padding and border.
+8. Style settings: input fields.
+9. Connect your Mailchimp account from the editor.
+10. Saved forms, each with a shortcode to copy.
 
 
 == Changelog ==
@@ -247,23 +237,21 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Security: A Mailchimp API key saved in a block by an old version is no longer printed in the page.
 * Security: The `[bpbfm-block]` / `[mcb-block]` shortcode now shows only this plugin's own published forms.
 * Security: Values used in the form's CSS are checked before they are output.
-* Fix: The plugin no longer deactivates itself or its Pro version, and never installs or activates other plugins.
+* Fix: The plugin no longer deactivates itself or any other plugin, and never installs or activates plugins.
 * Fix: The shortcode copy button on the forms list and in the form editor works again.
 * Fix: Mailchimp accounts on newer data centres (us21 and above) can connect with an API key.
 * Update: Google Fonts are no longer loaded; forms that used one now use the theme's font.
 * Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.
 * Update: New shortcode name `[bpbfm-block id=…]`; the old `[mcb-block id=…]` keeps working.
-* Update: Removed the expired Black Friday deal page and banner.
+* Update: Removed the expired seasonal sale page and banner.
 * Update: Requires PHP 7.4.
 * Update: Readme lists the external services the plugin uses and how to build it from source.
 
 = 1.1.19 - 2 December, 2026 =
-* New: Black Friday deal page under the Mailchimp menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
-* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+* Update: Seasonal sale page (removed in 1.1.20).
 
 = 1.1.18 - 17 November, 2026 =
-* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
-* Update: Added Black Friday special discount action link and UI enhancements.
+* Update: Seasonal sale banner (removed in 1.1.20).
 
 = 1.1.17 - 25, June, 2026 =
 * Added a new Dashboard;
@@ -315,15 +303,7 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * _load_textdomain_just_in_time notice solved
 
 = 1.1.1 - 5 Nov, 24 =
-* Pro Feature List
-* Four layout options: Normal, Modal, Auto Popup, Floating Top, and Floating Bottom.
-* Ten distinct themes: Default, Theme 1, Theme 2, Theme 3, Theme 4, Theme 5, Theme 6, Theme 7, Theme 8, and Theme 9.
-* Customizable margins for labels, descriptions, and buttons.
-* Added shortcode support for easy embedding.
-* Multiple pattern configurations for a tailored look.
-* Configurable auto-popup layout duration.
-* Supports logo uploads for seamless branding.
-
+* New: Shortcode support for easy embedding.
 
 = 1.1.0 - 8 July, 24 =
 * OAuth authorization system added.

@@ -173,19 +173,19 @@ export const welcomeInfo = (adminUrl) => ({
             type: 'update',
             list: [
                 '<strong>Security</strong>The subscribe form accepts only a valid Mailchimp audience ID; old blocks no longer print an API key; the shortcode shows only this plugin\'s own published forms;',
-                '<strong>Fix</strong>The plugin no longer deactivates itself or Pro; the shortcode copy button works again; us21+ Mailchimp data centres can connect;',
-                '<strong>Update</strong>No Google Fonts; the dashboard requests nothing from other sites; new shortcode name [bpbfm-block]; removed the expired Black Friday deal;'
+                '<strong>Fix</strong>The plugin no longer deactivates itself or any other plugin; the shortcode copy button works again; us21+ Mailchimp data centres can connect;',
+                '<strong>Update</strong>No Google Fonts; the dashboard requests nothing from other sites; new shortcode name [bpbfm-block]; removed the expired seasonal sale page;'
             ]
         },
         {
             version: '1.1.19 - 2 December, 2026',
-            type: 'new',
-            list: ['<strong>New</strong>Black Friday deal page under the Mailchimp menu;']
+            type: 'update',
+            list: ['<strong>Update</strong>Seasonal sale page (removed in 1.1.20);']
         },
         {
             version: '1.1.18 - 17 November, 2026',
-            type: 'new',
-            list: ['<strong>New</strong>Black Friday / Cyber Monday banner;']
+            type: 'update',
+            list: ['<strong>Update</strong>Seasonal sale banner (removed in 1.1.20);']
         },
         {
             version: '1.1.17 - 25 June, 2026',
