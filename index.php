@@ -124,15 +124,15 @@ if ( ! class_exists( 'BPBFM_Plugin' ) ) {
         public function mailChimpBlockAssets() {
             wp_localize_script( 'mcb-mailchimp-view-script', 'bpbfmFormData', [
                 'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-                'nonce'   => wp_create_nonce( 'mcbFormData' ),
+                'nonce'   => wp_create_nonce( 'bpbfm_submit_form' ),
             ] );
 
             if ( is_admin() ) {
                 wp_localize_script( 'mcb-mailchimp-editor-script', 'bpbfmEditorData', [
                     'ajaxUrl'             => admin_url( 'admin-ajax.php' ),
-                    'audienceIdNonce'     => wp_create_nonce( 'mcbAudienceIDList' ),
-                    'accessTokenNonce'    => wp_create_nonce( 'mcbAccessTokenGet' ),
-                    'audienceListNonce'   => wp_create_nonce( 'mcbAllAudienceList' ),
+                    'audienceIdNonce'     => wp_create_nonce( 'bpbfm_audience_ids' ),
+                    'accessTokenNonce'    => wp_create_nonce( 'bpbfm_get_access_token' ),
+                    'audienceListNonce'   => wp_create_nonce( 'bpbfm_audience_list' ),
                 ] );
             }
         }

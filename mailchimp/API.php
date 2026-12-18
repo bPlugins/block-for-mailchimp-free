@@ -49,7 +49,7 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             $nonce = sanitize_text_field(wp_unslash($_POST['nonce']));
         
             // Verify the nonce
-            if (!wp_verify_nonce($nonce, 'mcbAllAudienceList')) {
+            if (!wp_verify_nonce($nonce, 'bpbfm_audience_list')) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
         
@@ -124,7 +124,7 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             }
 
             // S-03: Nonce from POST, S-08: Proper error response
-            if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ): '', 'mcbAccessTokenGet' ) ) {
+            if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ): '', 'bpbfm_get_access_token' ) ) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
 
@@ -157,7 +157,9 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
          */
         public function mcbSubmit_Form_Data() {
             // S-03: Nonce from POST, S-08: Proper error response
-            if (!wp_verify_nonce(isset($_POST['nonce'])?sanitize_text_field(wp_unslash($_POST['nonce'])): '', 'mcbFormData' ) ) {
+            $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+            // 'mcbFormData' is the nonce name before 1.1.20, still accepted so pages served from a cache keep working.
+            if ( ! wp_verify_nonce( $nonce, 'bpbfm_submit_form' ) && ! wp_verify_nonce( $nonce, 'mcbFormData' ) ) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
 
@@ -256,7 +258,7 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             }
 
             // S-03: Nonce from POST, S-08: Proper error response
-            if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'mcbAudienceIDList' ) ) {
+            if ( ! wp_verify_nonce( isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '', 'bpbfm_audience_ids' ) ) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
 
