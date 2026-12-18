@@ -20,6 +20,8 @@ module.exports = {
 	},
 	resolve: {
 		...defaultConfig.resolve,
+		// Packages imported by bpl-tools come from this plugin's own node_modules (pinned by package-lock.json), so bpl-tools needs no install.
+		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
 		alias: {
 			...defaultConfig.resolve?.alias,
 			'bpl-tools': bplTools

@@ -383,7 +383,7 @@ The built files in `build/` are compiled from the source code in these public re
 1. Clone both repositories side by side, so that `bpl-tools` sits next to the plugin folder:
    `git clone --branch 1.1.20 https://github.com/bPlugins/block-for-mailchimp-free.git block-for-mailchimp`
    `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools`
-2. In the `block-for-mailchimp` folder, run `npm install` and then `npm run build` (Node.js 20 or newer). If `bpl-tools` is somewhere else, set `BPL_TOOLS_PATH` to its folder before building.
+2. In the `block-for-mailchimp` folder, run `npm ci` and then `npm run build` (Node.js 20 or newer). Nothing needs to be installed in `bpl-tools`: the packages it imports come from the plugin's `package-lock.json`. If `bpl-tools` is somewhere else, set `BPL_TOOLS_PATH` to its folder before building.
 3. The compiled files are written to `build/`.
 
 = Libraries =
