@@ -15,16 +15,15 @@ import Style from './Components/Backend/Settings/Style/Style';
 
 
 const Settings = ({ attributes, setAttributes, audienceOpt, updateObject }) => {
-	const { config, elements, content, message, placeholder, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, themeWidth, themeAlign, popupBtn, form4LeftImage, brandLogo, inputLabel, layout, closeBtn, titleMargin, descMargin, btnMargin, modal, imgArea } = attributes;
+	const { config, elements, content, message, placeholder, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, themeWidth, themeAlign, popupBtn, layout, closeBtn, titleMargin, descMargin, btnMargin, modal } = attributes;
 
 	const [themeWidthDevice, setThemeWidthDevice] = useState('desktop');
-	const [isProModalOpen, setIsProModalOpen] = useState(false);
 
 	// General Props
-	const generalProps = { setIsProModalOpen, setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, brandLogo, inputLabel, layout, themeWidthDevice, setThemeWidthDevice };
+	const generalProps = { setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, layout, themeWidthDevice, setThemeWidthDevice };
 
 	// Style Props
-	const styleProps = { themeWidthDevice, setThemeWidthDevice, updateObject, setIsProModalOpen, setAttributes, elements, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, popupBtn, form4LeftImage, inputLabel, layout, closeBtn, titleMargin, descMargin, btnMargin, modal, imgArea }
+	const styleProps = { themeWidthDevice, setThemeWidthDevice, updateObject, setAttributes, elements, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, popupBtn, layout, closeBtn, titleMargin, descMargin, btnMargin, modal }
 
 	return <>
 		<InspectorControls>

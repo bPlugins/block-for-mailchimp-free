@@ -1,19 +1,26 @@
 
-export const adminUrl = () => {
-    return window.location.origin + '/wp-admin/edit.php?post_type=block-for-mailchimp&page=mcb#/pricing';
-}
+// The free themes and placements; anything else (saved by Pro) falls back to the first one.
+export const FREE_THEMES = ['default', 'form1', 'form2', 'form3'];
+export const FREE_PLACEMENTS = ['normal', 'modal'];
+export const freeTheme = theme => FREE_THEMES.includes(theme) ? theme : 'default';
+export const freePlacement = placement => FREE_PLACEMENTS.includes(placement) ? placement : 'normal';
 
-export const getBoxValue = object => Object.values(object).join(' ');
+// A value from block attributes is put into CSS only when it cannot close the rule or open a new one.
+export const cssVal = (value, fallback = '') => {
+    if ('number' === typeof value) return value;
+    if ('string' === typeof value && !/[{}<>;\\@]/.test(value)) return value;
+    return fallback;
+};
 
+export const getBoxValue = object => Object.values(object || {}).map(v => cssVal(v, '0')).join(' ');
+
+// Random letters and digits for the OAuth state, from the browser's secure generator.
 export const generateString = (length) => {
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let result = '';
-    const charactersLength = characters.length;
-    for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
-    }
+    const bytes = new Uint32Array(length);
+    window.crypto.getRandomValues(bytes);
 
-    return result.trim();
+    return Array.from(bytes, b => characters.charAt(b % characters.length)).join('');
 }
 
 export const tabController = () => {
@@ -89,62 +96,15 @@ export const checkTheme = (val) => {
         }
     }
 
-    if (val === 'form4' || val === 'form6' || val === 'form8') {
-        return {
-            ...defaultTheme,
-            titleColor: '#fff',
-            descColor: '#fff',
-        }
-    }
-
-    if (val === 'form3' || val === 'form5' || val === 'form9' || val === 'form10') {
+    if (val === 'form3') {
         return defaultTheme
-    }
-
-    if (val === 'form7') {
-        return {
-            ...defaultTheme,
-            btnPadding: { top: '8px', right: '20px', bottom: '8px', left: '20px' },
-        }
     }
 }
 
 export const checkLayout = (layout, theme) => {
-
-    if ((((layout === "modal") || (layout === "auto-popup")) && theme === "form10") || (((layout === "modal") || (layout === "auto-popup")) && theme === "form9") || ((((layout === "modal") || (layout === "auto-popup"))) && theme === "form6") || (((layout === "modal") || (layout === "auto-popup")) && theme === "form4")) {
-        return {
-            modal: { width: { desktop: '600px', tablet: '500px', mobile: '400px' } }
-        }
-    }
-
-    if ((layout === "floating-bottom" && theme === "form10") || (layout === "floating-bottom" && theme === "form9") || (layout === "floating-bottom" && theme === "form6") || (layout === "floating-bottom" && theme === "form4")) {
-        return {
-            modal: { width: { desktop: '500px', tablet: '400px', mobile: '350px' } }
-        }
-    }
-
-    if (((layout === "modal") || (layout === 'auto-popup')) && theme === "form8") {
-        return {
-            modal: { width: { desktop: '500px', tablet: '400px', mobile: '350px' } }
-        }
-    }
-
-    if (layout === "floating-bottom" && theme === "form8") {
-        return {
-            modal: { width: { desktop: '450px', tablet: '400px', mobile: '350px' } }
-        }
-    }
-
-    if ((((layout === "modal") || (layout === "auto-popup")) && theme === "form5") || (((layout === "modal") || (layout === "auto-popup")) && theme === "form3") || (((layout === "modal") || (layout === "auto-popup")) && theme === "form2") || (((layout === "modal") || (layout === "auto-popup")) && theme === "form2") || (((layout === "modal") || (layout === "auto-popup")) && theme === "form1") || (((layout === "modal") || (layout === "auto-popup")) && theme === "default")) {
+    if ('modal' === layout && FREE_THEMES.includes(theme)) {
         return {
             modal: { width: { desktop: '450px', tablet: '300px', mobile: '300px' } }
         }
     }
-
-    if ((layout === "floating-bottom" && theme === "form5") || (layout === "floating-bottom" && theme === "form3") || (layout === "floating-bottom" && theme === "form2") || (layout === "floating-bottom" && theme === "form2") || (layout === "floating-bottom" && theme === "form1") || (layout === "floating-bottom" && theme === "default")) {
-        return {
-            modal: { width: { desktop: '400px', tablet: '300px', mobile: '300px' } }
-        }
-    }
-
 }

@@ -3,23 +3,23 @@ Contributors: bplugins, abuhayat, btechnologies, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, mailchimp, email, marketing, newsletter
 Requires at least: 6.5
-Tested up to: 7.0
-Stable tag: 1.1.17
-Requires PHP: 7.2
+Tested up to: 7.2
+Stable tag: 1.1.20
+Requires PHP: 7.4
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Add a custom email newsletter or subscription form to your WordPress site and connect it with Mailchimp to quickly grow your audience.
 
 == Description ==
 
-[Mailchimp Block](https://bplugins.com/products/mailchimp-block/) helps grow your email list and manage subscribers directly inside WordPress. Once connected, you can create subscription forms that fit your website’s design, choose where they appear, and manage subscribers from your Mailchimp dashboard.
+[Block for Mailchimp](https://bplugins.com/products/mailchimp-block/) helps grow your email list and manage subscribers directly inside WordPress. Once connected, you can create subscription forms that fit your website’s design, choose where they appear, and manage subscribers from your Mailchimp dashboard.
 
-[Mailchimp Block](https://bplugins.com/products/mailchimp-block/) | [Documentation](https://bplugins.com/docs/mailchimp-block/) | [Pricing](https://bplugins.com/products/mailchimp-block/#pricing) | [Support](https://bplugins.com/support/) | [Demo](https://bplugins.com/products/mailchimp-block/#demos)
+[Block for Mailchimp](https://bplugins.com/products/mailchimp-block/) | [Documentation](https://bplugins.com/docs/mailchimp-block/) | [Pricing](https://bplugins.com/products/mailchimp-block/#pricing) | [Support](https://bplugins.com/support/) | [Demo](https://bplugins.com/products/mailchimp-block/#demos)
 
 https://www.youtube.com/watch?v=MhrwNpjoabY
 
-The plugin includes a dedicated Gutenberg block that lets you visually build and style your forms. You can display a form inline on a page, open it in a popup, or keep it floating at the top or bottom of the screen. Every form is responsive and adjusts automatically to mobile, tablet, and desktop screens.
+The plugin includes a dedicated Gutenberg block that lets you visually build and style your forms. You can display a form inline on a page or open it in a popup from a button. Every form is responsive and adjusts automatically to mobile, tablet, and desktop screens.
 
 All collected emails are safely stored in your Mailchimp audience. You can then use Mailchimp’s automation features to send newsletters, product updates, or event invitations. Whether you run a business, publish a blog, or manage a community, this plugin helps you stay connected with your audience.
 
@@ -27,9 +27,13 @@ All collected emails are safely stored in your Mailchimp audience. You can then 
 
 - **Easy Integration**: Connect your Mailchimp account and select your audience list directly from the WordPress dashboard.
 
-- **Dedicated Gutenberg Block**: Add the “Mailchimp Subscribe Form” block anywhere without using shortcodes.
+- **Dedicated Gutenberg Block**: Add the Mailchimp subscription form block to any post, page, or template.
 
-- **Multiple Layouts**: Choose from four layout styles – inline, modal popup, floating top bar, and floating bottom bar – to match your page design.
+- **Shortcode Support**: Build a form once under the Mailchimp menu and place it anywhere with its shortcode — in widgets, page builders, or theme templates.
+
+- **Two Layouts**: Show the form inline, or open it in a popup from a button.
+
+- **Four Form Themes**: Default, Theme 1, Theme 2, and Theme 3.
 
 - **Fully Responsive**: Every form looks great on desktop, tablet, and mobile devices.
 
@@ -45,33 +49,27 @@ All collected emails are safely stored in your Mailchimp audience. You can then 
 
 - **Theme Compatibility**: Works smoothly with all well-coded WordPress themes.
 
-=== Mailchimp Block Pro – Unlock Advanced Features ===
+=== Block for Mailchimp Pro ===
 
-Upgrade to the [Pro version](https://bplugins.com/products/mailchimp-block/#pricing) to get advanced design options and extra control over your form’s layout and behavior.
+The [Pro version](https://bplugins.com/products/mailchimp-block/#pricing) is a separate plugin. Everything in the free version stays free; Pro adds:
 
-= Pro Features Include: =
+- **Three More Placements**: An auto-popup that opens after a delay you choose, a floating top bar, and a floating bottom bar.
 
-- **Five Layout Options**: Includes all free layouts plus an auto-popup form that appears after a set delay.
+- **Seven More Form Themes**: Ten ready-made themes in total.
 
-- **Ten Ready-Made Themes**: Apply a pre-built theme or customize one to fit your site’s style.
-
-- **Advanced Design Controls**: Adjust margins, padding, borders, and spacing for a tailored look.
-
-- **Shortcode Support**: Embed your Mailchimp form anywhere — in widgets, templates, or non-block areas.
+- **Margin Controls**: Set the spacing of the title, description, and button.
 
 - **Pattern Library**: Import and edit form patterns with one click.
 
 - **Logo Upload**: Add your brand logo to the form for a consistent visual identity.
 
-- **Popup Timing Settings**: Define when and how your popup form appears to visitors.
+- **Popup Timing Settings**: Define when the auto-popup appears and how long it stays closed after a visitor dismisses it.
 
-- **Regular Updates & Priority Support**: Receive ongoing improvements and fast customer support.
+- **Priority Support**: Fast customer support.
 
-Try the [Mailchimp Block PRO](https://bplugins.com/products/mailchimp-block/#pricing) – Unlock all premium features and design options.
+=== How to Use Block for Mailchimp – Step-by-Step Guide ===
 
-=== How to Use Mailchimp Block – Step-by-Step Guide ===
-
-Getting started with Mailchimp Block is quick and simple.
+Getting started with Block for Mailchimp is quick and simple.
 
 1. **Install** and **activate** the plugin.
 
@@ -79,19 +77,19 @@ Getting started with Mailchimp Block is quick and simple.
 
 3. Click the **+** icon in the Gutenberg editor and search for **Mailchimp**.
 
-4. Add the **Mailchimp Subscribe Form** block.
+4. Add the Mailchimp block.
 
 5. Connect your Mailchimp account and select your audience list.
 
-6. Choose a layout (inline, popup, floating, etc.) and customize the design.
+6. Choose a layout (inline or popup) and customize the design.
 
 7. Publish your page and start collecting subscribers.
 
 That’s it — your form is live and ready to grow your list.
 
-=== Who Can Benefit from Using Mailchimp Block ===
+=== Who Can Benefit from Using Block for Mailchimp ===
 
-Mailchimp Block is built for anyone who wants to grow an email list and manage subscribers directly from WordPress. Whether you’re promoting products, events, or content, it helps you collect leads effortlessly.
+Block for Mailchimp is built for anyone who wants to grow an email list and manage subscribers directly from WordPress. Whether you’re promoting products, events, or content, it helps you collect leads effortlessly.
 
 It’s especially useful for:
 
@@ -117,9 +115,9 @@ It’s especially useful for:
 
 - **Artists, Photographers, and Creators** sharing portfolio updates and content
 
-Every form is fully responsive and easy to customize. You can choose from multiple layouts, apply themes, and connect to your Mailchimp audience in just a few clicks.
+Every form is fully responsive and easy to customize. You can choose a layout, apply a theme, and connect to your Mailchimp audience in just a few clicks.
 
-[Live Demo](https://bplugins.com/products/mailchimp-block/#demos) | [Get Mailchimp Block PRO](https://bplugins.com/products/mailchimp-block/#pricing)
+[Live Demo](https://bplugins.com/products/mailchimp-block/#demos) | [Block for Mailchimp Pro](https://bplugins.com/products/mailchimp-block/#pricing)
 
 = Feedback =
 - Do you like that plugin? Hate it? Want a new feature? [Send me some feedback](mailto:support@bplugins.com 'Send feedback')
@@ -143,29 +141,56 @@ Every form is fully responsive and easy to customize. You can choose from multip
 🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the webs.
 
 
+== External services ==
+
+This plugin connects to the services below. Nothing is sent to any of them until the action described for that service happens.
+
+= Mailchimp API =
+Mailchimp stores your audience and its subscribers.
+
+* **Connecting your account and loading your audiences** — when a site administrator signs in with Mailchimp or enters an API key in the block editor, the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists. Only users who can manage options can do this.
+* **Subscribing a visitor** — when any visitor submits a form, the site sends the email address, first name, and last name they typed to `<data-centre>.api.mailchimp.com`, with your access token or API key, to add them to the audience you chose.
+* [Mailchimp Terms of Use](https://mailchimp.com/legal/terms/) · [Intuit Mailchimp Privacy Statement](https://www.intuit.com/privacy/statement/)
+
+= bPlugins sign-in relay (api.bplugins.com) =
+Mailchimp sign-in (OAuth) goes through a small service run by bPlugins, the plugin's author.
+
+* When a site administrator clicks **Sign in with Mailchimp**, a popup opens `api.bplugins.com/mailchimp-auth/` with a random one-time code. After the administrator approves access on Mailchimp, the site sends that code to `api.bplugins.com/wp-json/mailchimp/v1/get-token/` and receives the Mailchimp access token, which then passes through the bPlugins server. Nothing else from your site is sent.
+* [bPlugins Terms of Service](https://bplugins.com/terms/) · [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/)
+
+= Freemius (through api.bplugins.com and wp.freemius.com) =
+Optional usage tracking, used to improve the plugin.
+
+* Only after a site administrator agrees on the opt-in screen, the site sends its URL, admin URL, name and language; the WordPress, PHP and plugin versions; the administrator's first name, last name and email; an anonymous site ID; and later the plugin's activation and deactivation events, to `api.bplugins.com` and `wp.freemius.com`. Skipping the opt-in sends nothing. The choice can be changed later from the plugin's **Opt In / Opt Out** link on the Plugins screen.
+* [Freemius Terms of Service](https://freemius.com/terms/) · [Freemius Privacy Policy](https://freemius.com/privacy/) · [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/)
+
+= Links to other sites =
+The dashboard (Mailchimp › Demo & Help) and the block settings contain ordinary links to bplugins.com, wordpress.org, youtube.com, and facebook.com. Nothing is requested from those sites unless you click a link, and every image on the dashboard is bundled with the plugin.
+
+
 == Installation ==
 
 = From Gutenberg Editor: =
 1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Mailchimp Block**
-3. Click on the **Mailchimp Block** to add the block
+2. Search For **Mailchimp**
+3. Click on the Mailchimp block to add it
 
 = Download & Upload: =
-1. Download the **block-for-Mailchimp** plugin (*.zip file*)
+1. Download the **block-for-mailchimp** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
 3. Click on **Upload Plugin** and choose the **`block-for-mailchimp.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 = Manually: =
-1. Download and upload the **Mailchimp block** plugin to the **`/wp-content/plugins/`** directory
+1. Download and upload the **block-for-mailchimp** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
 
 == Frequently Asked Questions ==
 
-= Is MailChimp Block free? =
+= Is Block for Mailchimp free? =
 
-Yes, MailChimp Block is a free Gutenberg block plugin.
+Yes. Everything described under "Key Features – Free Version" is free. A separate Pro plugin adds more placements and themes.
 
 = Does it work with any WordPress theme? =
 
@@ -179,13 +204,17 @@ Yes, you can change block settings from the Gutenberg block editor's right sideb
 
 You can use unlimited times as you want.
 
+= Does the plugin load Google Fonts? =
+
+No. Since 1.1.20 the plugin never loads fonts from Google. A form that used a Google font now uses your theme's font instead.
+
 = Where can I get support? =
 
 You can post your questions on the [support forum here](https://wordpress.org/support/plugin/block-for-mailchimp)
 
 = Where do I report security bugs found in this plugin? =
 
-Please report security bugs found in the source code of the MailChimp Block plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc27-2a9e-4d94-90b5-9c99288f668e). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+Please report security bugs found in the source code of the Block for Mailchimp plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fbc27-2a9e-4d94-90b5-9c99288f668e). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
 
@@ -198,20 +227,43 @@ Please report security bugs found in the source code of the MailChimp Block plug
 7. Theme One Customize
 8. Theme Two Customize
 9. Theme Three Customize
-10. Floating Top
-11. Form 8 Customization
-12. Form 9 Customization
-13. Form 10 Customizable
+10. Floating Top (Pro)
+11. Form 8 Customization (Pro)
+12. Form 9 Customization (Pro)
+13. Form 10 Customizable (Pro)
 14. Form 1 Customization
 15. Form Popup Design
-16. Floating Top Design
-17. Form 4 Default Design
-18. Form 5 Default Design
-19. Form 5 Customization
-20. Form 6 Default Design
+16. Floating Top Design (Pro)
+17. Form 4 Default Design (Pro)
+18. Form 5 Default Design (Pro)
+19. Form 5 Customization (Pro)
+20. Form 6 Default Design (Pro)
 
 
 == Changelog ==
+
+= 1.1.20 - 18 December, 2026 =
+* Security: The subscribe form now accepts only a valid Mailchimp audience ID, so a request can no longer reach any other Mailchimp endpoint.
+* Security: A Mailchimp API key saved in a block by an old version is no longer printed in the page.
+* Security: The `[bpbfm-block]` / `[mcb-block]` shortcode now shows only this plugin's own published forms.
+* Security: Values used in the form's CSS are checked before they are output.
+* Fix: The plugin no longer deactivates itself or its Pro version, and never installs or activates other plugins.
+* Fix: The shortcode copy button on the forms list and in the form editor works again.
+* Fix: Mailchimp accounts on newer data centres (us21 and above) can connect with an API key.
+* Update: Google Fonts are no longer loaded; forms that used one now use the theme's font.
+* Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.
+* Update: New shortcode name `[bpbfm-block id=…]`; the old `[mcb-block id=…]` keeps working.
+* Update: Removed the expired Black Friday deal page and banner.
+* Update: Requires PHP 7.4.
+* Update: Readme lists the external services the plugin uses and how to build it from source.
+
+= 1.1.19 - 2 December, 2026 =
+* New: Black Friday deal page under the Mailchimp menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+
+= 1.1.18 - 17 November, 2026 =
+* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
+* Update: Added Black Friday special discount action link and UI enhancements.
 
 = 1.1.17 - 25, June, 2026 =
 * Added a new Dashboard;
@@ -315,117 +367,29 @@ Please report security bugs found in the source code of the MailChimp Block plug
 
 == Upgrade Notice ==
 
-= 1.1.17 - 25, June, 2026 =
-* Added a new Dashboard;
-
-= 1.1.15 - 7 April, 2026 =
-* Added a new modern dashboard;
-
-= 1.1.14 - 10 Nov, 2025 =
-* sdk update and readme update;
-
-= 1.1.13 - 27 Sept, 2025 =
-* Wordfence issues fixed;
-
-= 1.1.12 - 22 Sept, 2025 =
-* Wordfence issues fixed and mordern dashboard added;
-
-= 1.1.11 - 18 April, 2025 =
-* Compatible with WordPress 6.8;
-
-= 1.1.10 - 11 April, 2025 =
-* Some issues fixed;
-
-= 1.1.9 - 9 March, 2025 =
-* escape richtext title, and description;
-
-= 1.1.8 - 1 March, 2025 =
-* Some problem fixed;
-
-= 1.1.7 - 19 Feb, 2025 =
-* Shortcode issues fixed; 
-
-= 1.1.6 - 27 Jan, 2025 =
-* Freemius sdk integrate
-
-= 1.1.5 - 13 Jan, 2025 =
-* Vulnerability Problem fixed.
-
-= 1.1.4 - 25 Dec, 2024 =
-* bpl-tools added and maintainable code.
-* secure access token not access other user.
-
-= 1.1.3 - 18 Dec, 2024 =
-* Plugin actions links demo and docs.
-
-= 1.1.2 - 23 Nov, 2024 =
-* _load_textdomain_just_in_time notice solved.
-
-= 1.1.1 - 5 Nov, 24 =
-* Pro Feature List
-* Four layout options: Normal, Modal, Auto Popup, Floating Top, and Floating Bottom.
-
-= 1.1.0 - 8 July, 24 =
-* OAuth authorization system added.
-
-= 1.0.10 - 15 May,24 =
-* HTTP_HOST issue solved.
-
-= 1.0.9 - 28 March,24 =
-* Added theme width and alignment options
-
-= 1.0.8 - 9 Nov,23 =
-* WordPress version update
-
-= 1.0.7 - 27 sept, 23 =
-* Some issues have been resolved.
-
-= 1.0.6 =
-* Some issues have been resolved.
-
-= 1.0.5 =
-* I have fixed the issue, and now all forms are responsive on all devices.
-
-= 1.0.4 =
-* Easiest API Key Configuration Process
-
-= 1.0.3 =
-* Show All Audience Id
-
-= 1.0.2 =
-* Opt-in form implemented
-* Audience ID restricted
-* Form default design changed
-* Forms renamed themes and labels, and the title was renamed
-
-= 1.0.1 =
-* API key configured top right sidebar
-
-= 1.0.0 =
-* Initial Release
+= 1.1.20 =
+Security update: please update. Google Fonts are no longer loaded, and the shortcode is now `[bpbfm-block]` (the old `[mcb-block]` still works).
 
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**Block for Mailchimp on GitHub**](https://github.com/bPlugins/block-for-mailchimp-free) 
+The built files in `build/` are compiled from the source code in these public repositories:
 
-= Font Awesome = 
-* **Source:** https://fontawesome.com/
-* **GitHub:** https://github.com/FortAwesome/Font-Awesome
-* **License:** SIL OFL 1.1 (Fonts), MIT (CSS) – https://fontawesome.com/license/free
-* **Purpose:** Provides scalable vector icons used for slider navigation arrows and UI elements.
+* **Plugin:** [github.com/bPlugins/block-for-mailchimp-free](https://github.com/bPlugins/block-for-mailchimp-free), tag `1.1.20`
+* **bpl-tools** (shared editor and dashboard components): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag `v2.3.0`
 
-= bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+= Build from source =
 
-= Freemius Lite SDK =
+1. Clone both repositories side by side, so that `bpl-tools` sits next to the plugin folder:
+   `git clone --branch 1.1.20 https://github.com/bPlugins/block-for-mailchimp-free.git block-for-mailchimp`
+   `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools`
+2. In the `block-for-mailchimp` folder, run `npm install` and then `npm run build` (Node.js 20 or newer). If `bpl-tools` is somewhere else, set `BPL_TOOLS_PATH` to its folder before building.
+3. The compiled files are written to `build/`.
 
-* **Source:** [https://bplugins.com/](https://bplugins.com/)
-* **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
-* **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy) and [Freemius Privacy Policy](https://freemius.com/privacy/).
+= Libraries =
+
+* **bpl-tools** — https://github.com/bPlugins/bpl-tools — GPL-2.0-or-later. Editor controls and dashboard components, compiled into `build/`.
+* **Freemius Lite SDK** — https://github.com/bPlugins/freemius-lite-sdk — GPL-2.0-or-later. The optional usage-tracking opt-in, in `vendor/freemius-lite/` (see External services).
+* **DOMPurify** — https://github.com/cure53/DOMPurify — Apache-2.0 or MPL-2.0. Cleans the form title and description before they are shown.
+* **Immer** — https://github.com/immerjs/immer — MIT. Updates block settings in the editor.
+* **React Router** — https://github.com/remix-run/react-router — MIT. Page navigation inside the dashboard.

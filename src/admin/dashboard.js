@@ -5,19 +5,19 @@ import App from './Components/App';
 import { dashboardInfo } from './utils/data';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const dashboardEl = document.getElementById('mcbDashboard');
-    if (!dashboardEl) return;
+    const el = document.getElementById('bpbfmDashboard');
+    if (!el) return;
 
     let info;
     try {
-        info = JSON.parse(dashboardEl.dataset.info);
+        info = JSON.parse(el.dataset.info);
     } catch (e) {
         // eslint-disable-next-line no-console
-        console.error('MCB: Invalid dashboard data', e);
+        console.error('Block for Mailchimp: Invalid dashboard data', e);
         return;
     }
 
-    createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
+    createRoot(el).render(<App {...dashboardInfo(info)} />);
 
-    dashboardEl.removeAttribute('data-info');
+    el.removeAttribute('data-info');
 });

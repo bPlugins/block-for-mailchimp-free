@@ -1,19 +1,18 @@
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import AllForms from './Components/AllForms';
 import { closeIcon } from './utils/icons';
+import { freePlacement, freeTheme } from './utils/functions';
 
-const realTime = {
-	day: 1000 * 60 * 60 * 24,
-	hour: 1000 * 60 * 60,
-	minute: 1000 * 60
-}
+// Localized by PHP; pages cached before 1.1.20 still carry the old name.
+const formData = () => window.bpbfmFormData || window.mcbData || {};
 
 const Forms = ({ attributes, children }) => {
 
-	const { elements, content, placeholder, theme, message, config, layout, popupBtn } = attributes;
-	const { placement, popupTimeOut, cacheTimeType = 'day', cacheTime } = layout;
+	const { elements, content, placeholder, message, config, layout, popupBtn } = attributes;
+	const theme = freeTheme(attributes?.theme);
+	const placement = freePlacement(layout?.placement);
 	const { audienceId, endpoint_url } = config;
 
 	const [email, setEmail] = useState("");
@@ -27,40 +26,7 @@ const Forms = ({ attributes, children }) => {
 
 	const [isOpen, setIsOpen] = useState(false);
 
-	// Check the time since the modal was last closed
-	useEffect(() => {
-		const lastClosedTime = localStorage.getItem("modalClosedTime");
-
-		const currentTime = Date.now();
-		const cacheDuration = cacheTime * realTime[cacheTimeType];
-
-		if (lastClosedTime && (currentTime - lastClosedTime) < cacheDuration) {
-			// The cached time hasn't expired yet; do not show the modal
-			return;
-		}
-
-		// Open the modal based on placement settings
-		if (placement === "auto-popup") {
-			const timer = setTimeout(() => {
-				setIsOpen(true);
-			}, popupTimeOut * 1000);
-
-			return () => clearTimeout(timer);
-		}
-
-		if (placement === "floating-bottom" || placement === "floating-top") {
-			setIsOpen(true);
-		}
-	}, []);
-
-
-	// Set the modal closed time when closing the modal
-	const closeModal = () => {
-		if (placement !== 'modal') {
-			localStorage.setItem("modalClosedTime", Date.now());
-		}
-		setIsOpen(false);
-	};
+	const closeModal = () => setIsOpen(false);
 
 	// B-05: More permissive email regex — supports TLDs >3 chars, plus addressing, etc.
 	const ValidateEmail = (input) => {
@@ -78,12 +44,13 @@ const Forms = ({ attributes, children }) => {
 	const handleFormData = async () => {
 		try {
 			setLoading(true);
-		const res = await fetch(mcbData?.ajaxUrl, {
+			const { ajaxUrl, nonce } = formData();
+			const res = await fetch(ajaxUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
-					action: 'mcbSubmit_Form_Data',
-					nonce: mcbData?.nonce,
+					action: 'bpbfm_submit_form',
+					nonce,
 					audienceId,
 					email,
 					fName,
@@ -130,7 +97,7 @@ const Forms = ({ attributes, children }) => {
 	};
 
 	return (
-		<div className={`mcbMailChimp ${theme} ${theme === "form9" ? "form4" : ""} ${theme === "form10" ? "form6" : ""} ${placement === "floating-top" ? "form7" : ""}`}>
+		<div className={`mcbMailChimp ${theme}`}>
 			{placement === "modal" ? (
 				<div className='popupBtnArea'>
 					<button className='popupBtn' onClick={() => setIsOpen(true)}>
@@ -138,9 +105,7 @@ const Forms = ({ attributes, children }) => {
 					</button>
 				</div>
 			) : (
-				placement === "floating-top" || placement === "floating-bottom" || placement === "auto-popup" ? null : (
-					<AllForms theme={theme} globalProps={globalProps} attributes={attributes} />
-				)
+				<AllForms theme={theme} globalProps={globalProps} attributes={attributes} />
 			)}
 			{isOpen && (
 				<Modal setIsOpen={closeModal} attributes={attributes}>
@@ -154,12 +119,12 @@ const Forms = ({ attributes, children }) => {
 export default Forms;
 
 export const Modal = ({ children, setIsOpen, attributes }) => {
-	const { layout, closeBtn } = attributes;
+	const { closeBtn } = attributes;
 	const { colors } = closeBtn;
 
 	return (
 		<div
-			className={`modalArea ${layout?.placement === "floating-bottom" ? 'modalAreaFBottom' : layout?.placement === "floating-top" ? 'modalAreaFTop' : 'modalAreaNatural'}`}
+			className='modalArea modalAreaNatural'
 			onClick={(e) => {
 				if (e.target.classList.contains('modalArea')) {
 					setIsOpen();

@@ -1,18 +1,17 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TextControl, ToggleControl, SelectControl, __experimentalUnitControl as UnitControl, PanelRow } from '@wordpress/components';
 
-import { Label, HelpPanel, BtnGroup, Notice } from '../../../../../../bpl-tools/Components';
+import { Label, HelpPanel, BtnGroup, Notice } from 'bpl-tools/Components';
 import options, { aligns, placementOpt } from '../../../../utils/options';
-import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options';
-import { BDevice } from '../../../../../../bpl-tools/Components/Deprecated';
-import { checkTheme, checkLayout, adminUrl } from '../../../../utils/functions';
+import { perUnit, pxUnit } from 'bpl-tools/utils/options';
+import { BDevice } from 'bpl-tools/Components/Deprecated';
+import { checkTheme, checkLayout, freePlacement } from '../../../../utils/functions';
 import { notice } from '../../../../utils/icons';
-import { AdvertiseCard } from '../../../../../../bpl-tools/ProControls';
 
 
-const General = ({ setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, inputLabel, layout, themeWidthDevice, setThemeWidthDevice }) => {
+const General = ({ setAttributes, updateObject, audienceOpt, config, elements, content, message, placeholder, theme, themeWidth, themeAlign, popupBtn, layout, themeWidthDevice, setThemeWidthDevice }) => {
 
-    const { placement } = layout;
+    const placement = freePlacement(layout?.placement);
 
     return <>
         <HelpPanel slug="block-for-mailchimp" docsLink="https://bplugins.com/docs/mailchimp-block" />
@@ -32,17 +31,13 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
 
             <ToggleControl className='mt10' label={__('Title', 'block-for-mailchimp')} checked={elements?.title} onChange={(val) => updateObject('elements', 'title', val)} />
 
-            {'form7' !== theme && <ToggleControl className='mt10' label={__('Description', 'block-for-mailchimp')} checked={elements?.desc} onChange={(val) => updateObject('elements', 'desc', val)} />}
+            <ToggleControl className='mt10' label={__('Description', 'block-for-mailchimp')} checked={elements?.desc} onChange={(val) => updateObject('elements', 'desc', val)} />
 
-            {('default' === theme || 'form3' === theme || 'form4' === theme || 'form5' === theme || 'form6' === theme || 'form9' === theme || 'form10' === theme) && <>
+            {('default' === theme || 'form3' === theme) && <>
                 <ToggleControl className='mt10' label={__('First Name', 'block-for-mailchimp')} checked={elements?.fName} onChange={(val) => updateObject('elements', 'fName', val)} />
 
                 <ToggleControl className='mt10' label={__('Last Name', 'block-for-mailchimp')} checked={elements?.lName} onChange={(val) => updateObject('elements', 'lName', val)} />
             </>}
-
-            {
-                'form8' === theme && <ToggleControl className='mt10' label={__('Input Label', 'block-for-mailchimp')} checked={inputLabel?.label} onChange={(val) => updateObject('inputLabel', 'label', val)} />
-            }
 
         </PanelBody>
 
@@ -91,11 +86,8 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
 
         <PanelBody className='bPlPanelBody' title={__('Themes', 'block-for-mailchimp')} initialOpen={false}>
 
-            {
-                placement !== 'floating-top' && <><SelectControl label={__('Select Theme', 'block-for-mailchimp')} labelPosition="side" value={theme} options={options?.forms} onChange={(val) => { setAttributes({ theme: val, ...checkTheme(val), ...checkLayout(layout?.placement, val) }) }} />
-                    <div className="bpNotice"> {notice} Some settings/options will be changed while changing the theme.</div>
-                </>
-            }
+            <SelectControl label={__('Select Theme', 'block-for-mailchimp')} labelPosition="side" value={theme} options={options?.forms} onChange={(val) => { setAttributes({ theme: val, ...checkTheme(val), ...checkLayout(placement, val) }) }} />
+            <div className="bpNotice"> {notice} {__('Some settings/options will be changed while changing the theme.', 'block-for-mailchimp')}</div>
 
             {
                 placement === "normal" && <>
@@ -120,8 +112,6 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
 
             <Notice status='premium' isIcon={true}>{__('More themes and design options are available in the Premium version.', 'block-for-mailchimp')}</Notice>
         </PanelBody>
-
-        <AdvertiseCard planLink={adminUrl()} />
     </>
 
 }

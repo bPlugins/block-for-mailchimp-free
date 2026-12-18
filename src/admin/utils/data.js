@@ -1,189 +1,66 @@
-import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
+import { __ } from '@wordpress/i18n';
 import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
+import logo from '../images/logo.svg';
 
 const slug = 'block-for-mailchimp';
 
 export const dashboardInfo = (info) => {
-    const { version, isPremium, hasPro, licenseActiveNonce, adminUrl, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
-
-
-    const proSuffix = isPremium ? ' Pro' : '';
+    const { version, adminUrl } = info;
 
     return {
-        name: `Lightbox Block${proSuffix}`,
-        displayName: `Block for Mailchimp${proSuffix} – Add Email Subscription Forms and Collect Leads`,
-        description: 'Add a custom email newsletter or subscription form to your WordPress site and connect it with Mailchimp to quickly grow your audience.',
+        name: 'Block for Mailchimp',
+        displayName: 'Block for Mailchimp – Add Email Subscription Forms and Collect Leads',
+        description: __('Add a custom email newsletter or subscription form to your WordPress site and connect it with Mailchimp to quickly grow your audience.', 'block-for-mailchimp'),
         slug,
         version,
-        isPremium,
-        hasPro,
+        isPremium: false,
+        hasPro: false,
         displayOurPlugins: true,
+        // Bundled with the plugin: the dashboard requests no image from another server.
         media: {
-            logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-            banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-            thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-            // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
-            video: 'https://www.youtube.com/watch?v=MhrwNpjoabY',
-            isYoutube: true
+            logo
         },
         pages: {
             org: `https://wordpress.org/plugins/${slug}/`,
-            // landing: `https://bplugins.com/products/${slug}/`,
-            docs: `https://bplugins.com/docs/mailchimp-block/`,
-            pricing: `https://bplugins.com/products/mailchimp-block/pricing`,
-        },
-        freemius: {
-            product_id: 16870,
-            plan_id: 28132,
-            public_key: 'pk_be17ce2b79a810296764efd7ca327'
+            docs: 'https://bplugins.com/docs/mailchimp-block/',
+            pricing: 'https://bplugins.com/products/mailchimp-block/#pricing',
         },
         adminUrl,
-        licenseActiveNonce,
-        deleteDataOnUninstall,
-        uninstallNonce,
-        startButton: {          // ← new — drives the primary CTA button in the hero card
-            label: 'Start Now',
-            url: `${adminUrl}post-new.php?post_type=block-for-mailchimp`
+        startButton: {
+            label: __('Create a Form', 'block-for-mailchimp'),
+            url: 'wp-admin/post-new.php?post_type=block-for-mailchimp'
         }
     }
 }
 
+const demo = (title, url, isPro = false) => ({ icon: '', title: isPro ? `${title} (Pro)` : title, url });
+
+// Each demo opens on bplugins.com in a new tab.
 export const demoInfo = {
     allInOneLabel: 'See All Demos',
     allInOneLink: 'https://bplugins.com/products/mailchimp-block/#demos',
 
     demos: [
-        {
-            icon: '',
-            title: 'Default',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-default/'
-        },
-        {
-            icon: '',
-            title: 'Theme 1',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-formone/'
-        },
-        {
-            icon: '',
-            title: 'Theme 2',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-form-two/'
-        },
-        {
-            icon: '',
-            title: 'Theme 3',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-form-three/'
-        },
-        {
-            icon: '',
-            title: 'Theme 4',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-form-four/'
-        },
-        {
-            icon: '',
-            title: 'Theme 5',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-form-five/'
-        },
-        {
-            icon: '',
-            title: 'Theme 9 Customize',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-theme-9-customize/'
-        },
-        {
-            icon: '',
-            title: 'Theme 10 Customize',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-10-customize/'
-        },
-        {
-            icon: '',
-            title: 'Floating Top',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/floating-top/'
-        },
-        {
-            icon: '',
-            title: 'Theme 5 Customize',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-5-customize/'
-        },
-        {
-            icon: '',
-            title: 'Theme 9 Customize',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-9-customize/'
-        },
-        {
-            icon: '',
-            title: 'Theme 2 Customize',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-2-customize/'
-        },
-        {
-            icon: '',
-            title: 'Theme 1 Customize',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-1-customize/'
-        },
-        {
-            icon: '',
-            title: 'Theme 8',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-8/'
-        },
-        {
-            icon: '',
-            title: 'Theme 7',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/mailchimp-block-theme-7/'
-        },
-        {
-            icon: '',
-            title: 'Theme 6',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-6/'
-        },
-        {
-            icon: '',
-            title: 'Theme 5',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-5/'
-        },
-        {
-            icon: '',
-            title: 'Theme 4',
-            type: 'iframe',
-            url: 'https://b-slider.bplugins.com/demo/theme-4/'
-        }
+        demo('Default', 'https://b-slider.bplugins.com/demo/mailchimp-block-default/'),
+        demo('Theme 1', 'https://b-slider.bplugins.com/demo/mailchimp-block-formone/'),
+        demo('Theme 2', 'https://b-slider.bplugins.com/demo/mailchimp-block-form-two/'),
+        demo('Theme 3', 'https://b-slider.bplugins.com/demo/mailchimp-block-form-three/'),
+        demo('Theme 1 Customize', 'https://b-slider.bplugins.com/demo/theme-1-customize/'),
+        demo('Theme 2 Customize', 'https://b-slider.bplugins.com/demo/theme-2-customize/'),
+        demo('Theme 4', 'https://b-slider.bplugins.com/demo/mailchimp-block-form-four/', true),
+        demo('Theme 5', 'https://b-slider.bplugins.com/demo/mailchimp-block-form-five/', true),
+        demo('Theme 5 Customize', 'https://b-slider.bplugins.com/demo/theme-5-customize/', true),
+        demo('Theme 6', 'https://b-slider.bplugins.com/demo/theme-6/', true),
+        demo('Theme 7', 'https://b-slider.bplugins.com/demo/mailchimp-block-theme-7/', true),
+        demo('Theme 8', 'https://b-slider.bplugins.com/demo/theme-8/', true),
+        demo('Theme 9 Customize', 'https://b-slider.bplugins.com/demo/mailchimp-block-theme-9-customize/', true),
+        demo('Theme 10 Customize', 'https://b-slider.bplugins.com/demo/theme-10-customize/', true),
+        demo('Floating Top', 'https://b-slider.bplugins.com/demo/floating-top/', true)
     ]
-
-}
-
-export const pricingInfo = {
-    logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`, // Optional
-    pluginId: 16870,
-    planId: 28132,
-    licenses: [
-        1,
-        3,
-        null
-    ],
-    button: {
-        label: 'Buy Now ➜'
-    },
-    featured: {
-        selected: 3, // choose from licenses item
-    }
 }
 
 export const welcomeInfo = (adminUrl) => ({
-    keywords: ['Default', 'Theme1', 'Theme2', 'Theme3', 'Theme4', 'Theme5', 'Theme6', 'Theme7', 'Theme8', 'Theme9', 'Theme10'],
+    keywords: ['Default', 'Theme1', 'Theme2', 'Theme3'],
     keywordsLabel: 'Choose a theme',
     gettingStarted: {
         tabs: [
@@ -196,7 +73,7 @@ export const welcomeInfo = (adminUrl) => ({
                         num: 1,
                         title: 'Add the block for mailchimp',
                         body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/block-for-mailchimp</strong> to find and insert the block for mailchimp block.',
-                        link: { url: `${adminUrl}/post-new.php`, label: 'Open Editor' }
+                        link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
                     },
                     {
                         num: 2,
@@ -218,9 +95,9 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Open ShortCode Generator',
-                        body: 'Go to <strong>Block for mailchimp &rsaquo; ShortCode Generator</strong> in your WordPress admin and click <strong>Add New ShortCode</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=block-for-mailchimp`, label: 'ShortCode Generator' }
+                        title: 'Create a Form',
+                        body: 'Go to <strong>Mailchimp &rsaquo; Add New</strong> in your WordPress admin.',
+                        link: { url: `${adminUrl}edit.php?post_type=block-for-mailchimp`, label: 'Mailchimp Forms' }
                     },
                     {
                         num: 2,
@@ -230,12 +107,12 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the post. Return to the ShortCode Generator list — the shortcode <code>[mcb-block id=2404]</code> is shown in the list table. Click it to copy to clipboard.'
+                        body: 'Publish the post. Return to the Mailchimp forms list — the shortcode <code>[bpbfm-block id=2404]</code> is shown in the list table. Click it to copy to clipboard.'
                     },
                     {
                         num: 4,
                         title: 'Paste Anywhere',
-                        body: 'Paste the copied shortcode (e.g. <code>[mcb-block id=2404]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.'
+                        body: 'Paste the copied shortcode (e.g. <code>[bpbfm-block id=2404]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.'
                     }
                 ]
             },
@@ -247,8 +124,8 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: 'Create a ShortCode',
-                        body: 'Go to <strong>Block for mailchimp &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the shortcode from the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=block-for-mailchimp`, label: 'ShortCode Generator' }
+                        body: 'Go to <strong>Mailchimp &rsaquo; Add New</strong>, configure the form, then publish. Note the shortcode from the list table.',
+                        link: { url: `${adminUrl}edit.php?post_type=block-for-mailchimp`, label: 'Mailchimp Forms' }
                     },
                     {
                         num: 2,
@@ -258,7 +135,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Enter & Preview',
-                        body: 'Type <code>[mcb-block id=2404]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live.'
+                        body: 'Type <code>[bpbfm-block id=2404]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the form.'
                     }
                 ]
             },
@@ -270,95 +147,80 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: 'Create a ShortCode',
-                        body: 'Go to <strong>Block for mailchimp &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the post ID shown in the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=block-for-mailchimp`, label: 'ShortCode Generator' }
+                        body: 'Go to <strong>Mailchimp &rsaquo; Add New</strong>, configure the form, then publish. Note the post ID shown in the list table.',
+                        link: { url: `${adminUrl}edit.php?post_type=block-for-mailchimp`, label: 'Mailchimp Forms' }
                     },
                     {
                         num: 2,
                         title: 'Open Your Template',
-                        body: 'Open the theme template file where you want to display the posts block — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
+                        body: 'Open the theme template file where you want to display the form — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
                     },
                     {
                         num: 3,
                         title: 'Render via do_shortcode',
-                        body: 'Add <code>&lt;?php echo do_shortcode(\'[mcb-block id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
+                        body: 'Add <code>&lt;?php echo do_shortcode(\'[bpbfm-block id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
                     }
                 ]
             }
         ]
     },
 
-    changelogsLimit: 6,
-    changelogsReadMoreLabel: 'View More Changelogs',
+    limit: 6,
+    loadMoreLabel: 'View More Changelogs',
     changelogs: [
         {
-            version: '1.1.15 - 7 April, 2026',
-            "type": 'new',
+            version: '1.1.20 - 18 December, 2026',
+            type: 'update',
             list: [
-                '<strong>New</strong>Added a new modern dashboard;'
+                '<strong>Security</strong>The subscribe form accepts only a valid Mailchimp audience ID; old blocks no longer print an API key; the shortcode shows only this plugin\'s own published forms;',
+                '<strong>Fix</strong>The plugin no longer deactivates itself or Pro; the shortcode copy button works again; us21+ Mailchimp data centres can connect;',
+                '<strong>Update</strong>No Google Fonts; the dashboard requests nothing from other sites; new shortcode name [bpbfm-block]; removed the expired Black Friday deal;'
             ]
+        },
+        {
+            version: '1.1.19 - 2 December, 2026',
+            type: 'new',
+            list: ['<strong>New</strong>Black Friday deal page under the Mailchimp menu;']
+        },
+        {
+            version: '1.1.18 - 17 November, 2026',
+            type: 'new',
+            list: ['<strong>New</strong>Black Friday / Cyber Monday banner;']
+        },
+        {
+            version: '1.1.17 - 25 June, 2026',
+            type: 'new',
+            list: ['<strong>New</strong>Added a new dashboard;']
+        },
+        {
+            version: '1.1.16 - 22 June, 2026',
+            type: 'new',
+            list: ['<strong>New</strong>Modal placement layout;']
+        },
+        {
+            version: '1.1.15 - 7 April, 2026',
+            type: 'new',
+            list: ['<strong>New</strong>Added a new modern dashboard;']
         },
         {
             version: '1.1.14 – 10 Nov, 2025',
             type: 'update',
-            list: [
-                '<strong>Update</strong>sdk update and readme update;',
-            ]
+            list: ['<strong>Update</strong>SDK update and readme update;']
         },
         {
-            version: '1.1.13 –  27 Sept, 2025',
+            version: '1.1.13 – 27 Sept, 2025',
             type: 'update',
-            list: [
-                '<strong>Update</strong>Wordfence issues fixed;',
-            ]
-        },
-        {
-            version: '1.1.12 –  22 Sept, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update</strong>Wordfence issues fixed and mordern dashboard added;',
-            ]
-        },
-        {
-            version: '1.1.11 – 19 April, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update</strong>Compatible with WordPress 6.8;',
-            ]
-        },
-
-
-        {
-            version: '1.1.9 – 9 March, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update</strong>escape richtext title, and description;',
-            ]
-        },
-        {
-            version: '1.1.8 – 1 March, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update</strong>Some problem fixed;',
-            ]
-        },
-        {
-            version: '1.1.7 – 19 Feb, 2025',
-            type: 'update',
-            list: [
-                '<strong>Update</strong>Shortcode issues fixed;',
-            ]
+            list: ['<strong>Update</strong>Wordfence issues fixed;']
         }
-
     ],
+    // Must match the Pro section of readme.txt.
     proFeatures: [
-        'Five Layout Options',
-        'Ten Ready-Made Themes',
-        'Advanced Design Controls',
-        'Shortcode Support',
-        'Pattern Library',
-        'Logo Upload',
-        'Popup Timing Settings',
-        'Regular Updates & Priority Support'
+        __('Three more placements: auto-popup, floating top bar, floating bottom bar', 'block-for-mailchimp'),
+        __('Seven more form themes (ten in total)', 'block-for-mailchimp'),
+        __('Margin controls for the title, description and button', 'block-for-mailchimp'),
+        __('Pattern library', 'block-for-mailchimp'),
+        __('Logo upload', 'block-for-mailchimp'),
+        __('Popup timing settings', 'block-for-mailchimp'),
+        __('Priority support', 'block-for-mailchimp')
     ],
 })

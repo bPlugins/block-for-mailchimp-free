@@ -13,12 +13,9 @@ const templates = {
 }
 
 const AllForms = ({ theme, globalProps, attributes }) => {
-    const { layout } = attributes;
-    const { placement } = layout;
-
-    const Form = placement === 'floating-top' ? templates['form7'] : templates[theme] ?? null;
+    const Form = templates[theme] ?? templates.default;
     return <>
-        {Form ? <Form {...globalProps} attributes={attributes} /> : <h2>No Theme Selected</h2>}
+        <Form {...globalProps} attributes={attributes} />
     </>
 }
 export default AllForms;

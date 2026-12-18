@@ -1,0 +1,22 @@
+# Runs the WordPress.org Plugin Check on every push and pull request.
+name: Plugin Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only the files that ship (see .distignore) are checked.
+      - name: Copy release files
+        run: |
+          mkdir -p "$RUNNER_TEMP/block-for-mailchimp"
+          rsync -a --exclude-from=.distignore ./ "$RUNNER_TEMP/block-for-mailchimp/"
+
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ${{ runner.temp }}/block-for-mailchimp

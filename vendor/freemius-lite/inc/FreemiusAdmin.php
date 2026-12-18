@@ -187,7 +187,7 @@ if (!class_exists('FreemiusLiteAdmin')) {
 		{
 			$data = get_plugin_data($this->plugin_file);
 			$this->plugin_name = $data['Name'] ?? '';
-			$this->version = $this->is_localhost() ? (string) time() : ($data['Version'] ?? '');
+			$this->version = (string) ($data['Version'] ?? '');
 			$this->config->version = $this->version;
 		}
 
@@ -202,8 +202,6 @@ if (!class_exists('FreemiusLiteAdmin')) {
 			add_filter("plugin_action_links_{$this->base_name}", [$this, 'opt_in_link']);
 			add_action('admin_init', [$this, 'maybe_redirect']);
 			add_action('admin_enqueue_scripts', [$this, 'enqueue']);
-			add_action('admin_footer', [$this, 'modal']);
-			add_action('admin_footer', [$this, 'inline_init']);
 			add_action('admin_notices', [$this, 'notice']);
 
 			add_action('admin_menu', [$this, 'menu']);
@@ -227,6 +225,9 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		public function notice(): void
 		{
+			if (!$this->has_pending_notice()) {
+				return;
+			}
 			$n = $this->accounts()['admin_notices'][$this->config->slug]['activation_pending'] ?? [];
 			printf(
 				'<div class="fs_notice_board" data-nonce="%s" data-slug="%s" data-notice="%s"></div>',
@@ -316,11 +317,9 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		/* ----- UI rendering ----- */
 
-		public function inline_init(): void
+		private function inline_init_script(): string
 		{
-			?>
-			<script>document.addEventListener('DOMContentLoaded', function () { if (typeof bsdkOptInFormHandler === 'function') bsdkOptInFormHandler(<?php echo wp_json_encode($this->prefix); ?>); });</script>
-			<?php
+			return "document.addEventListener('DOMContentLoaded', function () { if (typeof bsdkOptInFormHandler === 'function') bsdkOptInFormHandler(" . wp_json_encode($this->prefix) . "); });";
 		}
 
 		public function opt_in_link(array $links): array
@@ -331,8 +330,8 @@ if (!class_exists('FreemiusLiteAdmin')) {
 			// Only enable the modal (via slug class) when the user has truly
 			// opted in and has real install data.  If they skipped or never
 			// completed opt-in, let the link navigate to the full opt-in page.
-			$has_install = $this->has_install_data();
-			$cls = 'optInBtn' . ($has_install && null !== $tracking ? ' ' . $this->config->slug : '');
+			// A plain link to the opt-in page: nothing from this SDK loads on the Plugins screen.
+			$cls = 'optInBtn';
 
 			$url = admin_url('admin.php?page=' . dirname($this->base_name) . '-opt-in');
 			$label = $this->marketing ? esc_html__('Opt Out', 'freemius-lite') : esc_html__('Opt In', 'freemius-lite');
@@ -384,16 +383,19 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		/* ----- redirect ----- */
 
+		// Redirects once, right after this plugin alone was activated; never on bulk or network activation.
 		public function maybe_redirect(): void
 		{
-			if (!current_user_can('activate_plugins')) {
+			$key = "{$this->prefix}_activation_redirect";
+			if (!get_transient($key)) {
+				return;
+			}
+			delete_transient($key);
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only checks whether WordPress did a bulk activation.
+			if (isset($_GET['activate-multi']) || wp_doing_ajax() || is_network_admin() || !current_user_can('activate_plugins')) {
 				return;
 			}
 			if (get_option("{$this->prefix}-redirect", false)) {
-				return;
-			}
-			$uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-			if (false !== strpos($uri, 'post.php') || false !== strpos($uri, 'post-new.php')) {
 				return;
 			}
 			update_option("{$this->prefix}-redirect", true, true);
@@ -414,10 +416,11 @@ if (!class_exists('FreemiusLiteAdmin')) {
 			}
 
 			$page = 'admin_page_' . dirname($this->base_name) . '-opt-in';
-			if ('plugins.php' !== $hook && $page !== $hook) {
+			if ($page !== $hook) {
 				return;
 			}
 			wp_enqueue_script('bsdk-opt-in', $url . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+			wp_add_inline_script('bsdk-opt-in', $this->inline_init_script());
 			wp_enqueue_style('bsdk-opt-in', $url . 'build/opt-in-form.css', [], $this->version);
 			wp_enqueue_style('bsdk-opt-in-extra', $url . 'build/style-opt-in-form.css', [], $this->version);
 		}
@@ -426,6 +429,9 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		public function on_activate(): void
 		{
+			// Marks this activation so maybe_redirect() can send the user to the opt-in page once. No remote call.
+			set_transient("{$this->prefix}_activation_redirect", 1, 30);
+
 			// Double-guard: no remote calls without explicit consent.
 			if (!$this->has_opted_in()) {
 				return;
@@ -460,11 +466,13 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		private function post_field(string $k, string $d = ''): string
 		{
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Every caller runs verify_ajax() first.
 			return isset($_POST[$k]) ? sanitize_text_field(wp_unslash($_POST[$k])) : $d;
 		}
 
 		private function post_array(string $k): array
 		{
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Every caller runs verify_ajax() first.
 			return (isset($_POST[$k]) && is_array($_POST[$k])) ? map_deep(wp_unslash($_POST[$k]), 'sanitize_text_field') : [];
 		}
 
@@ -479,13 +487,6 @@ if (!class_exists('FreemiusLiteAdmin')) {
 		{
 			$id = get_option('fs_lite_unique_id', '');
 			if (empty($id) || !is_string($id)) {
-				// Migrate from legacy option name if present.
-				$id = get_option('unique_id', '');
-				if (!empty($id) && is_string($id)) {
-					update_option('fs_lite_unique_id', $id, true);
-					delete_option('unique_id');
-					return $id;
-				}
 				$key = preg_replace('#^https?://#', '', site_url());
 				$auth = defined('SECURE_AUTH_KEY') && SECURE_AUTH_KEY && false === strpos(SECURE_AUTH_KEY, ' ') && SECURE_AUTH_KEY !== 'put your unique phrase here'
 					? SECURE_AUTH_KEY : md5((string) microtime(true));

@@ -3,10 +3,15 @@ if (!defined('ABSPATH')) {exit;}
 if(!class_exists("BPBFM_Custom_Post")) {
 	class BPBFM_Custom_Post {
 		public $post_type = 'block-for-mailchimp';
+
+		// Forms made with version 1.1.11 or older were saved under this post type; their shortcodes must keep working.
+		public $legacy_post_type = 'mailchimp-block';
 		
 		public function __construct(){
 			add_action( 'init', [$this, 'onInit'], 20 );
-			add_shortcode( 'mcb-block', [$this, 'onAddShortcode'], 20 );
+			add_shortcode( 'bpbfm-block', [$this, 'onAddShortcode'] );
+			// Old name, kept so shortcodes already placed on sites keep working.
+			add_shortcode( 'mcb-block', [$this, 'onAddShortcode'] );
 			add_filter( 'manage_block-for-mailchimp_posts_columns', [$this, 'manageMCBPostsColumns'], 10 );
 			add_action( 'manage_block-for-mailchimp_posts_custom_column', [$this, 'manageMCBPostsCustomColumns'], 10, 2 );
 			add_action( 'use_block_editor_for_post', [$this, 'useBlockEditorForPost'], 999, 2 );		
@@ -34,7 +39,6 @@ if(!class_exists("BPBFM_Custom_Post")) {
 				'show_in_rest'			=> true,							
 				'publicly_queryable'	=> false,
 				'exclude_from_search'	=> true,
-				'menu_position'			=> 14,
 				'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
 				'has_archive'			=> false,
 				'hierarchical'			=> false,
@@ -49,47 +53,32 @@ if(!class_exists("BPBFM_Custom_Post")) {
 		/**
 		 * B-01: Validate shortcode attributes with shortcode_atts() and absint().
 		 */
-		public function onAddShortcode( $atts ) {
-			$atts = shortcode_atts( array( 'id' => 0 ), $atts, 'mcb-block' );
+		public function onAddShortcode( $atts, $content = '', $tag = 'bpbfm-block' ) {
+			$atts = shortcode_atts( array( 'id' => 0 ), $atts, $tag );
 			$post_id = absint( $atts['id'] );
 
 			if ( ! $post_id ) {
 				return '';
 			}
 
+			// Only this plugin's own forms render: never another post type, a password-protected one, or an unpublished one the visitor can't edit.
 			$post = get_post( $post_id );
-			if ( !$post ) {
+			if ( ! $post || ! in_array( $post->post_type, [ $this->post_type, $this->legacy_post_type ], true ) || post_password_required( $post ) ) {
 				return '';
 			}
-			if ( post_password_required( $post ) ) {
-				return get_the_password_form( $post );
+			if ( 'publish' !== $post->post_status && ! current_user_can( 'edit_post', $post_id ) ) {
+				return '';
 			}
-			switch ( $post->post_status ) {
-				case 'publish':
-					return $this->displayContent( $post );
-				case 'private':
-					if (current_user_can('read_private_posts')) {
-						return $this->displayContent( $post );
-					}
-					return '';
-				case 'draft':
-				case 'pending':
-				case 'future':
-					if ( current_user_can( 'edit_post', $post_id ) ) {
-						return $this->displayContent( $post );
-					}
-					return '';
-				default:
-					return '';
-			}
+
+			return $this->displayContent( $post );
 		}
 
 		/**
-		 * B-02: Guard against empty post content or posts with no blocks.
+		 * B-02: Guard against empty post content or posts with no blocks; render only the Mailchimp block.
 		 */
 		public function displayContent( $post ){
 			$blocks = parse_blocks( $post->post_content );
-			if ( empty( $blocks ) || empty( $blocks[0]['blockName'] ) ) {
+			if ( empty( $blocks ) || empty( $blocks[0]['blockName'] ) || 'mcb/mailchimp' !== $blocks[0]['blockName'] ) {
 				return '';
 			}
 			return render_block( $blocks[0] );
@@ -103,13 +92,14 @@ if(!class_exists("BPBFM_Custom_Post")) {
 		}
 
 		public function manageMCBPostsCustomColumns( $column_name, $post_ID ) {
-			$post_id = esc_attr( $post_ID ); // Escape the post ID for safe output
-			if ( $column_name == 'shortcode' ) {
-				// Escape the shortcode and HTML attributes properly
-				echo "<div class='mcbFrontShortcode' id='mcbFrontShortcode-" . esc_attr( $post_id ) . "'>
-						<input value='[mcb-block id=" . esc_attr( $post_id ) . "]' onclick='mcbHandleShortcode(" . esc_js( $post_id ) . ")'>
-						<span class='tooltip'>" . esc_html__( 'Copy To Clipboard', 'block-for-mailchimp' ) . "</span>
-					  </div>";
+			$post_id = absint( $post_ID );
+			if ( 'shortcode' === $column_name ) {
+				printf(
+					'<div class="mcbFrontShortcode" id="mcbFrontShortcode-%1$s"><input value="%2$s" readonly><span class="tooltip">%3$s</span></div>',
+					esc_attr( $post_id ),
+					esc_attr( '[bpbfm-block id=' . $post_id . ']' ),
+					esc_html__( 'Copy To Clipboard', 'block-for-mailchimp' )
+				);
 			}
 		}
 

@@ -2,14 +2,15 @@ import { produce } from 'immer';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, __experimentalUnitControl as UnitControl, RangeControl, __experimentalBoxControl as BoxControl, PanelRow } from '@wordpress/components';
 
-import { Label, Background, ColorControl, ColorsControl, Typography, Notice } from '../../../../../../bpl-tools/Components';
-import { BDevice, BorderControl } from '../../../../../../bpl-tools/Components/Deprecated/';
+import { Label, Background, ColorControl, ColorsControl, Typography, Notice } from 'bpl-tools/Components';
+import { BDevice, BorderControl } from 'bpl-tools/Components/Deprecated/';
 
-import { perUnit, pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
+import { perUnit, pxUnit, emUnit } from 'bpl-tools/utils/options';
 import { popupBtnOpt } from '../../../../utils/options';
+import { freePlacement } from '../../../../utils/functions';
 
 const Style = ({ themeWidthDevice, setThemeWidthDevice, updateObject, setAttributes, elements, theme, icon, iconBG, titleTypo, titleColor, descTypo, descColor, formBG, formPadding, formBorder, fieldTypo, fieldColors, fieldPadding, fieldBorder, fieldMargin, btnTypo, btnColors, btnHovColors, btnPadding, btnBorder, messageColors, messageTypo, popupBtn, layout, closeBtn, modal }) => {
-    const { placement } = layout;
+    const placement = freePlacement(layout?.placement);
     return <>
         <PanelBody className='bPlPanelBody' title={__('Form', 'block-for-mailchimp')} initialOpen={false}>
             <Background className='mb10' label={__('Background:', 'block-for-mailchimp')} value={formBG} onChange={val => setAttributes({ formBG: val })} />
@@ -32,7 +33,7 @@ const Style = ({ themeWidthDevice, setThemeWidthDevice, updateObject, setAttribu
             <PanelBody className='bPlPanelBody' title={__('Label', 'block-for-mailchimp')} initialOpen={false}>
                 <Typography className='mt10' label={__('Typography', 'block-for-mailchimp')} value={titleTypo} onChange={val => setAttributes({ titleTypo: val })} produce={produce} />
 
-                <ColorControl className="mb10" label={__('Color', 'github')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} />
+                <ColorControl className="mb10" label={__('Color', 'block-for-mailchimp')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} />
 
                 <Notice status='premium' isIcon={true}>{__('Label margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
             </PanelBody>}
@@ -41,7 +42,7 @@ const Style = ({ themeWidthDevice, setThemeWidthDevice, updateObject, setAttribu
             <PanelBody className='bPlPanelBody' title={__('Description', 'block-for-mailchimp')} initialOpen={false}>
                 <Typography className='mt10' label={__('Typography', 'block-for-mailchimp')} value={descTypo} onChange={val => setAttributes({ descTypo: val })} produce={produce} />
 
-                <ColorControl className="mb10" label={__('Color', 'github')} value={descColor} onChange={val => setAttributes({ descColor: val })} />
+                <ColorControl className="mb10" label={__('Color', 'block-for-mailchimp')} value={descColor} onChange={val => setAttributes({ descColor: val })} />
 
                 <Notice status='premium' isIcon={true}>{__('Description margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
             </PanelBody>}

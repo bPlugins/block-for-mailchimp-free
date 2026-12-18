@@ -1,18 +1,19 @@
-# Development files
-.git
-.gitignore
-.eslintrc.js
+# Development files (not part of the release)
+/.git
+/.gitignore
+/.distignore
+/.eslintrc.js
 .DS_Store
-node_modules
-src
-package.json
-package-lock.json
-webpack.config.js
-todo.txt
-readme.md
-block-for-mailchimp.zip
-build/*.map
-
-# Unused Font Awesome assets
-assets/css/fontAwesome.min.css
-assets/webfonts
+/node_modules
+/src
+/tools
+/package.json
+/package-lock.json
+/webpack.config.js
+/todo.txt
+/readme.md
+/PHP-COMPATIBILITY-AUDIT.md
+/block-for-mailchimp
+/block-for-mailchimp.zip
+/build/*.map
+/.github

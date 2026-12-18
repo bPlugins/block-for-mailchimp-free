@@ -1,0 +1,1304 @@
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Block for Mailchimp – Add Email Subscription Forms and Collect Leads 1.1.20\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/block-for-mailchimp\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-18T04:53:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: block-for-mailchimp\n"
+
+#. Plugin Name of the plugin
+#: index.php
+msgid "Block for Mailchimp – Add Email Subscription Forms and Collect Leads"
+msgstr ""
+
+#. Description of the plugin
+#: index.php
+msgid "Connect your Mailchimp with your WordPress."
+msgstr ""
+
+#. Author of the plugin
+#: index.php
+msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: index.php
+msgid "https://bplugins.com"
+msgstr ""
+
+#: includes/admin-menu.php:26
+#: includes/admin-menu.php:27
+msgid "Demo & Help"
+msgstr ""
+
+#: index.php:79
+msgid "Go Pro!"
+msgstr ""
+
+#: index.php:95
+msgid "Docs & FAQs"
+msgstr ""
+
+#: index.php:97
+#: build/admin-dashboard.js:2
+msgid "Demos"
+msgstr ""
+
+#: mailchimp/API.php:40
+#: mailchimp/API.php:123
+#: mailchimp/API.php:255
+msgid "Unauthorized"
+msgstr ""
+
+#: mailchimp/API.php:45
+msgid "Nonce is missing"
+msgstr ""
+
+#: mailchimp/API.php:53
+#: mailchimp/API.php:128
+#: mailchimp/API.php:161
+#: mailchimp/API.php:260
+msgid "Security check failed."
+msgstr ""
+
+#: mailchimp/API.php:58
+msgid "Access token is required"
+msgstr ""
+
+#: mailchimp/API.php:73
+msgid "Failed to fetch data from Mailchimp"
+msgstr ""
+
+#: mailchimp/API.php:85
+msgid "Invalid Mailchimp API endpoint"
+msgstr ""
+
+#: mailchimp/API.php:99
+msgid "Failed to fetch audience lists from Mailchimp"
+msgstr ""
+
+#: mailchimp/API.php:110
+msgid "Invalid response from Mailchimp"
+msgstr ""
+
+#: mailchimp/API.php:134
+msgid "Invalid request."
+msgstr ""
+
+#: mailchimp/API.php:139
+#: mailchimp/API.php:279
+msgid "Something went wrong!"
+msgstr ""
+
+#: mailchimp/API.php:145
+msgid "Mailchimp did not return an access token."
+msgstr ""
+
+#: mailchimp/API.php:180
+msgid "Invalid API Key or endpoint URL!"
+msgstr ""
+
+#: mailchimp/API.php:186
+#: build/index.js:1
+#: build/view.js:2
+msgid "Audience ID Required!"
+msgstr ""
+
+#: mailchimp/API.php:191
+msgid "Email Address Required!"
+msgstr ""
+
+#: mailchimp/API.php:204
+msgid "Invalid endpoint URL!"
+msgstr ""
+
+#: mailchimp/API.php:210
+msgid "API Key or endpoint URL Required!"
+msgstr ""
+
+#: mailchimp/API.php:228
+msgid "Failed to connect to Mailchimp"
+msgstr ""
+
+#: mailchimp/API.php:236
+msgid "Successfully subscribed"
+msgstr ""
+
+#: mailchimp/API.php:238
+msgid "Failed to subscribe"
+msgstr ""
+
+#: mailchimp/API.php:268
+#: build/index.js:1
+#: build/view.js:2
+msgid "Invalid API Key!"
+msgstr ""
+
+#: shortCode.php:22
+#: shortCode.php:23
+#: shortCode.php:24
+msgid "Mailchimp"
+msgstr ""
+
+#: shortCode.php:25
+msgid "All Mailchimp Blocks"
+msgstr ""
+
+#: shortCode.php:26
+msgid "Add New"
+msgstr ""
+
+#: shortCode.php:27
+msgid "&#8627; Add New"
+msgstr ""
+
+#: shortCode.php:28
+msgid "Edit"
+msgstr ""
+
+#: shortCode.php:29
+msgid "New"
+msgstr ""
+
+#: shortCode.php:30
+msgid "View"
+msgstr ""
+
+#: shortCode.php:31
+msgid "Search"
+msgstr ""
+
+#: shortCode.php:32
+msgid "Sorry, we couldn't find the that you are looking for."
+msgstr ""
+
+#: shortCode.php:86
+msgid "ShortCode"
+msgstr ""
+
+#: shortCode.php:87
+msgid "Date"
+msgstr ""
+
+#: shortCode.php:98
+#: assets/js/admin.js:16
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: assets/js/admin.js:14
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+msgid "Live Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Active"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "View & Install"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Search plugins…"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Sort by"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Top Rated"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "A–Z"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:2
+msgid "No plugins match"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Try a different keyword."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Free vs Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Looking for Documentation?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "We have detailed documentation on every aspects of the plugin."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Liked This Plugin?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Glad to know that, you can support us by leaving a feedback."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Rate the Plugin"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/index.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Learn More"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Watch the video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Support Thumb"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "What Pro adds"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Everything in the free version stays free. Pro is a separate plugin that adds:"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "See Pro pricing (opens bplugins.com)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add a custom email newsletter or subscription form to your WordPress site and connect it with Mailchimp to quickly grow your audience."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Create a Form"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Three more placements: auto-popup, floating top bar, floating bottom bar"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Seven more form themes (ten in total)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Margin controls for the title, description and button"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pattern library"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Logo upload"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Popup timing settings"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Priority support"
+msgstr ""
+
+#: build/index.js:1
+msgid "Minutes"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hours"
+msgstr ""
+
+#: build/index.js:1
+msgid "Day"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Modal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme 1"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme 2"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme 3"
+msgstr ""
+
+#: build/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Initial"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Local"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat X"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat Y"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Clear"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Attachment:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Colors:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Other Plugins"
+msgstr ""
+
+#: build/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Config"
+msgstr ""
+
+#: build/index.js:1
+msgid "Connection"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Audience"
+msgstr ""
+
+#: build/index.js:1
+msgid "Elements"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Description"
+msgstr ""
+
+#: build/index.js:1
+msgid "First Name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last Name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:1
+msgid "Placement"
+msgstr ""
+
+#: build/index.js:1
+msgid "Placement auto popup, floating top, floating bottom options are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Popup Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Message"
+msgstr ""
+
+#: build/index.js:1
+msgid "Success"
+msgstr ""
+
+#: build/index.js:1
+msgid "Error"
+msgstr ""
+
+#: build/index.js:1
+msgid "Placeholder Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Email"
+msgstr ""
+
+#: build/index.js:1
+msgid "Themes"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Theme"
+msgstr ""
+
+#: build/index.js:1
+msgid "Some settings/options will be changed while changing the theme."
+msgstr ""
+
+#: build/index.js:1
+msgid "Width:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Align:"
+msgstr ""
+
+#: build/index.js:1
+msgid "More themes and design options are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Border:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top-left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top-right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom-right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom-left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sides:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radius:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Form"
+msgstr ""
+
+#: build/index.js:1
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label"
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/index.js:1
+msgid "Label margin settings are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Description margin settings are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Input"
+msgstr ""
+
+#: build/index.js:1
+msgid "Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Margin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hovers Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button margin settings are available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
+msgid "Align"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Close Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:2
+msgid "Audience Id Not Found!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy this shortcode and paste it into your post, page, or text widget content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copied Shortcode!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Configure"
+msgstr ""
+
+#: build/index.js:1
+msgid "You must select an audience"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Here"
+msgstr ""
+
+#: build/index.js:1
+msgid "Description Here"
+msgstr ""
+
+#: build/index.js:1
+msgid "MailChimp"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sign Out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sign in with Mailchimp"
+msgstr ""
+
+#: build/block.json
+msgctxt "block title"
+msgid "Block for Mailchimp"
+msgstr ""
+
+#: build/block.json
+msgctxt "block description"
+msgid "Embed MailChimp email subscription form"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "newsletter"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "mailchimp"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "marketing"
+msgstr ""

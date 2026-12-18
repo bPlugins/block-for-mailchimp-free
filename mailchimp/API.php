@@ -7,14 +7,25 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
 
         public function __construct()
         {
-            add_action('wp_ajax_mcbAudienceList', [$this, 'mcbAudienceList']);
+            add_action('wp_ajax_bpbfm_audience_list', [$this, 'mcbAudienceList']);
+            add_action('wp_ajax_bpbfm_get_access_token', [$this, 'mcb_get_access_token']);
+            add_action('wp_ajax_bpbfm_submit_form', [$this, 'mcbSubmit_Form_Data']);
+            add_action('wp_ajax_nopriv_bpbfm_submit_form', [$this, 'mcbSubmit_Form_Data']);
+            add_action('wp_ajax_bpbfm_audience_ids', [$this, 'mcbSubmit_Form_AudienceId']);
 
+            // Old action names, kept so pages cached before 1.1.20 keep working.
+            add_action('wp_ajax_mcbAudienceList', [$this, 'mcbAudienceList']);
             add_action('wp_ajax_mcb_get_access_token', [$this, 'mcb_get_access_token']);
-             
             add_action('wp_ajax_mcbSubmit_Form_Data', [$this, 'mcbSubmit_Form_Data']);
             add_action('wp_ajax_nopriv_mcbSubmit_Form_Data', [$this, 'mcbSubmit_Form_Data']);
-
             add_action('wp_ajax_mcbSubmit_Form_AudienceId', [$this, 'mcbSubmit_Form_AudienceId']);
+        }
+
+        // Data centre from an API key such as "abc123-us21"; '' when it is not a Mailchimp data centre.
+        private function dataCenter( $apiKey ) {
+            $pos = strrpos( (string) $apiKey, '-' );
+            $dc  = false === $pos ? '' : substr( $apiKey, $pos + 1 );
+            return preg_match( '/^us\d{1,3}$/', $dc ) ? $dc : '';
         }
 
         /**
@@ -119,14 +130,23 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
 
             // S-03: State from POST
             $state = isset( $_POST['state'] ) ? sanitize_text_field( wp_unslash( $_POST['state'] ) ) : '';
+            if ( ! preg_match( '/^[A-Za-z0-9]{10,64}$/', $state ) ) {
+                wp_send_json_error( esc_html__( 'Invalid request.', 'block-for-mailchimp' ), 400 );
+            }
 
-             try {
-                 // S-07: Use wp_safe_remote_get for external requests
-                 $response = wp_safe_remote_get("https://api.bplugins.com/wp-json/mailchimp/v1/get-token/?state=$state");
-                 wp_send_json_success($response);
-             } catch (\Throwable $th) {
-                wp_send_json_error( esc_html__( 'Something went wrong!', 'block-for-mailchimp' ) );
-             }
+            $response = wp_safe_remote_get( add_query_arg( 'state', rawurlencode( $state ), 'https://api.bplugins.com/wp-json/mailchimp/v1/get-token/' ) );
+            if ( is_wp_error( $response ) ) {
+                wp_send_json_error( esc_html__( 'Something went wrong!', 'block-for-mailchimp' ), 500 );
+            }
+
+            $body  = json_decode( wp_remote_retrieve_body( $response ), true );
+            $token = is_array( $body ) && isset( $body['access_token'] ) && is_string( $body['access_token'] ) ? sanitize_text_field( $body['access_token'] ) : '';
+            if ( '' === $token ) {
+                wp_send_json_error( esc_html__( 'Mailchimp did not return an access token.', 'block-for-mailchimp' ), 502 );
+            }
+
+            // Only the token goes back to the browser, not the whole HTTP response.
+            wp_send_json_success( [ 'access_token' => $token ] );
         }
 
         /**
@@ -154,16 +174,15 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             $endpoint_url = isset( $_POST['endpoint_url'] ) ? esc_url_raw( wp_unslash($_POST['endpoint_url']) ) : '';
             $accessToken = isset($info['accessToken']) ? $info['accessToken'] : '';
             
-            $dc = substr($apiKey, strpos($apiKey, '-') + 1);
+            $dc = $this->dataCenter( $apiKey );
 
-            $mailDataCenterList = ["us1", "us2", "us3", "us4", "us5", "us6", "us7", "us8", "us9", "us10", "us11", "us12", "us13", "us14", "us15", "us16", "us17", "us18", "us19", "us20"];
-        
-            if (!in_array($dc, $mailDataCenterList) && !$endpoint_url) {
+            if (!$dc && !$endpoint_url) {
                 echo wp_json_encode(['success' => false, 'status' => 502, 'message' => esc_html__('Invalid API Key or endpoint URL!', 'block-for-mailchimp')]);
                 wp_die();
             }
         
-            if (!$audienceId) {
+            // Mailchimp list IDs are letters and digits only; anything else could reach another API path.
+            if ( ! preg_match( '/^[a-z0-9]{1,32}$/i', $audienceId ) ) {
                 echo wp_json_encode(['success' => false, 'status' => 510, 'message' => esc_html__('Audience ID Required!', 'block-for-mailchimp')]);
                 wp_die();
             }
@@ -176,12 +195,12 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             $url = '';
             $headers = ["Content-Type" => "application/json"];
 
-            if ($apiKey) {
+            if ($apiKey && $dc) {
                 $url = "https://$dc.api.mailchimp.com/3.0/lists/$audienceId/members";
                 $headers["Authorization"] = "apikey " . $apiKey;
             } else if ($endpoint_url) {
                 // S-02: Validate endpoint_url matches Mailchimp domain pattern before use
-                if ( ! preg_match( '#^https://[a-z0-9]+\.api\.mailchimp\.com/3\.0/lists#i', $endpoint_url ) ) {
+                if ( ! preg_match( '#^https://[a-z0-9]+\.api\.mailchimp\.com/3\.0/lists$#i', $endpoint_url ) ) {
                     echo wp_json_encode(['success' => false, 'status' => 400, 'message' => esc_html__('Invalid endpoint URL!', 'block-for-mailchimp')]);
                     wp_die();
                 }
@@ -243,27 +262,23 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
 
             // S-03: API key from POST
             $apiKey = isset( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : '';
-            $dc = substr($apiKey, strpos($apiKey, '-') + 1);
+            $dc = $this->dataCenter( $apiKey );
 
-            $mailDataCenterList = ["us1", "us2", "us3", "us4", "us5", "us6", "us7", "us8", "us9", "us10", "us11", "us12", "us13", "us14", "us15", "us16", "us17", "us18", "us19", "us20"];
-
-            if (!in_array($dc, $mailDataCenterList)) {
+            if (!$dc) {
                 echo wp_json_encode(['success' => false, 'status' => 502, 'message' => esc_html__('Invalid API Key!', 'block-for-mailchimp')]);
                 wp_die();
             }
 
-            try {
-                // S-07: Use wp_safe_remote_get instead of wp_remote_get
-                $res = wp_safe_remote_get("https://$dc.api.mailchimp.com/3.0/lists?count=1000&offset=0", [
-                    "headers" => [
-                        "Authorization" => "Basic " . $apiKey,
-                        "Content-Type" => "application/json",
-                    ],
-                ]);
-                wp_send_json_success($res['body']);
-            } catch (\Throwable $th) {
-                wp_send_json_error( esc_html__( 'Something went wrong!', 'block-for-mailchimp' ) );
+            $res = wp_safe_remote_get("https://$dc.api.mailchimp.com/3.0/lists?count=1000&offset=0", [
+                "headers" => [
+                    "Authorization" => "Basic " . $apiKey,
+                    "Content-Type" => "application/json",
+                ],
+            ]);
+            if ( is_wp_error( $res ) ) {
+                wp_send_json_error( esc_html__( 'Something went wrong!', 'block-for-mailchimp' ), 500 );
             }
+            wp_send_json_success( wp_remote_retrieve_body( $res ) );
         }
     }
     new BPBFM_Mailchimp_API();

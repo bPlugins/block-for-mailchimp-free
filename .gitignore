@@ -3,3 +3,6 @@ bundled
 dist/*
 !dist/*.php
 node_modules
+.DS_Store
+/block-for-mailchimp/
+/block-for-mailchimp.zip

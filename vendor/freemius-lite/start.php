@@ -25,7 +25,7 @@ if ( ! class_exists( 'BPluginsFSLite' ) ) {
 		public function __construct( array $config = [] ) {
 			foreach ( [ '__FILE__', 'slug', 'id' ] as $key ) {
 				if ( empty( $config[ $key ] ) ) {
-					throw new \InvalidArgumentException( "Freemius Lite: '$key' is required in config." );
+					throw new \InvalidArgumentException( esc_html( "Freemius Lite: '$key' is required in config." ) );
 				}
 			}
 			$this->plugin_file = $config['__FILE__'];
@@ -50,14 +50,8 @@ if ( ! class_exists( 'BPluginsFSLite' ) ) {
 			deactivate_plugins( plugin_basename( $this->plugin_file ) );
 		}
 
+		// Kept for API compatibility. A WordPress.org plugin must not activate or deactivate plugins, so this does nothing.
 		public function set_basename( bool $is_premium, string $file ): void {
-			if ( ! function_exists( 'is_plugin_active' ) ) {
-				require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			}
-			$b = basename( $file );
-			$s = $this->config->slug ?? '';
-			if ( is_plugin_active( "$s/$b" ) )     { deactivate_plugins( "$s/$b" ); }
-			if ( is_plugin_active( "$s-pro/$b" ) ) { deactivate_plugins( "$s-pro/$b" ); }
 		}
 	}
 }

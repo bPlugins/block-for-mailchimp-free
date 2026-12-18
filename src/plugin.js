@@ -11,12 +11,12 @@ import icons from './utils/icons';
 import { generateString } from './utils/functions';
 import mcb_prompt from './utils/mcbPrompt';
 
-const mcbEvent = new CustomEvent('mcbEvent');
+const mcbEvent = new CustomEvent('bpbfmEvent');
 
 const RenderPlugin = () => {
 
     const [mcbData, setMcbData] = useState({});
-    const { key = '', accessToken } = mcbData || {};
+    const { accessToken } = mcbData || {};
 
     const { data: firstData = {}, fetchData, isLoading: loadingOnGet } = useWPOptionQuery('mcb-email-collect');
     const { isLoading: loadingOnSet, saveData } = useWPOptionMutation('mcb-email-collect', { dataType: 'object' });
@@ -37,8 +37,8 @@ const RenderPlugin = () => {
     // P-04: Add cleanup function for event listener
     useEffect(() => {
         const handler = () => fetchData();
-        window.addEventListener('mcbEventOnEdit', handler);
-        return () => window.removeEventListener('mcbEventOnEdit', handler);
+        window.addEventListener('bpbfmEventOnEdit', handler);
+        return () => window.removeEventListener('bpbfmEventOnEdit', handler);
     }, []);
 
     const unAuthorized = () => {
@@ -55,19 +55,22 @@ const RenderPlugin = () => {
                 <div className='mcbAuthorization mt15'>
                     {accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
                         const state = generateString(15);
-                        const url = `https://api.bplugins.com/mailchimp-auth/?state=${state}`
+                        const url = `https://api.bplugins.com/mailchimp-auth/?state=${encodeURIComponent(state)}`
 
                         mcb_prompt(url, 670, 520, function () {
-                            fetch(mcbAccessToken?.ajaxUrl, {
+                            fetch(window.bpbfmEditorData?.ajaxUrl, {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                                 body: new URLSearchParams({
-                                    action: 'mcb_get_access_token',
-                                    state: state,
-                                    nonce: mcbAccessToken?.nonce
+                                    action: 'bpbfm_get_access_token',
+                                    state,
+                                    nonce: window.bpbfmEditorData?.accessTokenNonce
                                 })
                             }).then(res => res.json()).then((data) => {
-                                const { access_token } = JSON.parse(data?.data?.body);
+                                const access_token = data?.success ? data?.data?.access_token : '';
+                                if (!access_token) {
+                                    return;
+                                }
                                 setMcbData({ ...mcbData, key: '', accessToken: access_token });
                                 saveData({ ...mcbData, key: '', accessToken: access_token });
                             })

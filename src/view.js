@@ -18,11 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error('MCB: Invalid block data', e);
       return;
     }
-    const isPremium = Boolean(directory?.dataset?.mcbpipecheck ?? false);
-
     createRoot(directory).render(
       <>
-        <RenderLayout attributes={attributes} id={directory?.id} isPremium={isPremium} />
+        <RenderLayout attributes={attributes} id={directory?.id} />
       </>
     );
 
@@ -31,10 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-export const RenderLayout = ({ attributes, id, isPremium }) => {
+export const RenderLayout = ({ attributes, id }) => {
 
-  const { elements, content, config, theme, layout } = attributes;
-  const { placement } = layout;
+  const { elements, content, config } = attributes;
   const { audienceId } = config;
 
 
@@ -45,10 +42,10 @@ export const RenderLayout = ({ attributes, id, isPremium }) => {
   return <>
     <Style attributes={attributes} id={id} />
 
-    <Forms attributes={attributes} isPremium={isPremium}>
+    <Forms attributes={attributes}>
       {elements.title && content.title.length > 0 && <h2 dangerouslySetInnerHTML={{ __html: escapeHTML(content?.title) }} />}
 
-      {((theme !== 'form7' && placement !== "floating-top") && elements.desc && content.desc.length > 0) && <p dangerouslySetInnerHTML={{ __html: escapeHTML(content?.desc) }} />}
+      {(elements.desc && content.desc.length > 0) && <p dangerouslySetInnerHTML={{ __html: escapeHTML(content?.desc) }} />}
 
     </Forms></>
 

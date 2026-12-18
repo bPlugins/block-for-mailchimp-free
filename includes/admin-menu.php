@@ -10,13 +10,14 @@ if(!class_exists('BPBFM_AdminMenu')) {
         }
 
         public function adminEnqueueScripts($hook) {
-            // WP-01: Only load on our own admin page (Demo & Help submenu)
-            if ( 'block-for-mailchimp_page_mcb' !== $hook ) {
+            // Only load on our own admin page (Demo & Help submenu)
+            if ( 'block-for-mailchimp_page_' . BPBFM_DASHBOARD_SLUG !== $hook ) {
                 return;
             }
-            wp_enqueue_style( 'mcb-admin-dashboard', BPBFM_DIR . 'build/admin-dashboard.css', [], BPBFM_PLUGIN_VERSION );
-            wp_enqueue_script( 'mcb-admin-dashboard', BPBFM_DIR . 'build/admin-dashboard.js', [ 'react', 'react-dom', 'wp-data', "wp-api", "wp-util", "wp-i18n" ], BPBFM_PLUGIN_VERSION, true );
-            wp_set_script_translations( 'mcb-admin-dashboard', 'block-for-mailchimp', BPBFM_DIR_PATH . 'languages' );   
+            $asset = include BPBFM_DIR_PATH . 'build/admin-dashboard.asset.php';
+            wp_enqueue_style( 'bpbfm-admin-dashboard', BPBFM_DIR . 'build/admin-dashboard.css', [], $asset['version'] );
+            wp_enqueue_script( 'bpbfm-admin-dashboard', BPBFM_DIR . 'build/admin-dashboard.js', array_unique( array_merge( $asset['dependencies'], [ 'wp-util', 'wp-i18n', 'wp-core-data' ] ) ), $asset['version'], true );
+            wp_set_script_translations( 'bpbfm-admin-dashboard', 'block-for-mailchimp', BPBFM_DIR_PATH . 'languages' );
         }
 
         public function adminMenu(){
@@ -25,17 +26,18 @@ if(!class_exists('BPBFM_AdminMenu')) {
                 __('Demo & Help', 'block-for-mailchimp'),
                 __('Demo & Help', 'block-for-mailchimp'),
                 'manage_options',
-                'mcb',
-                [$this, 'bsbHelpPage']
-            );   
+                BPBFM_DASHBOARD_SLUG,
+                [$this, 'renderDashboard']
+            );
         }
 
-        public function bsbHelpPage()
-        {?>
-            <div id='mcbDashboard'
+        public function renderDashboard()
+        {
+            ?>
+            <div id='bpbfmDashboard'
                 data-info='<?php echo esc_attr( wp_json_encode( [
-                    'version' => BPBFM_PLUGIN_VERSION,
-                    'adminUrl' => admin_url()
+                    'version'  => BPBFM_PLUGIN_VERSION,
+                    'adminUrl' => admin_url(),
                 ] ) ); ?>'
             >
             </div>

@@ -14,14 +14,13 @@ import { SelectControl } from '@wordpress/components';
 import { RichText, useBlockProps } from '@wordpress/block-editor';
 import ClipBoard from './ClipBoard';
 
-const mcbEvent = new CustomEvent('mcbEventOnEdit');
+const mcbEvent = new CustomEvent('bpbfmEventOnEdit');
 
 const Edit = props => {
 	const blockProps = { ...useBlockProps() }
 
 	const { attributes, setAttributes, clientId, isSelected, CPTType, currentPostId } = props;
-	const { elements, content, config, theme, layout, preview } = attributes;
-	const { placement } = layout;
+	const { elements, content, config } = attributes;
 	const { apiKey, audienceId } = config;
 
 
@@ -32,26 +31,25 @@ const Edit = props => {
 
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [audienceList, setAudienceList] = useState([]);
-	const [mcbData, setMcbData] = useState({});
 
-	const { isLoading: loadingOnSet, saveData } = useWPOptionMutation('mcb-email-collect', { dataType: 'object' });
+	const { isLoading: loadingOnSet } = useWPOptionMutation('mcb-email-collect', { dataType: 'object' });
 	const { data = {}, fetchData, isLoading } = useWPOptionQuery('mcb-email-collect');
 	const { key, accessToken } = data || {};
 
 	// get Audience Id 
 	const getAudienceId = async () => {
 		try {
-			await fetch(mcbAudienceId?.ajaxUrl, {
+			await fetch(window.bpbfmEditorData?.ajaxUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
-					action: 'mcbSubmit_Form_AudienceId',
-					nonce: mcbAudienceId?.nonce,
+					action: 'bpbfm_audience_ids',
+					nonce: window.bpbfmEditorData?.audienceIdNonce,
 					apiKey: key || apiKey
 				})
 			}).then(res => res.json()).then(data => {
-				const list = JSON.parse(data).data.lists;
-				setAudienceList(list);
+				const body = 'string' === typeof data?.data ? JSON.parse(data.data) : data?.data;
+				setAudienceList(body?.lists || []);
 			});
 		} catch (error) {
 			// P-03: Silenced in production
@@ -61,20 +59,25 @@ const Edit = props => {
 	const getAudienceList = async () => {
 
 		try {
-			await fetch(mcbAudienceList?.ajaxUrl, {
+			await fetch(window.bpbfmEditorData?.ajaxUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: new URLSearchParams({
-					action: 'mcbAudienceList',
-					nonce: mcbAudienceList?.nonce,
-					accessToken: accessToken
+					action: 'bpbfm_audience_list',
+					nonce: window.bpbfmEditorData?.audienceListNonce,
+					accessToken
 				})
 			}).then(res => res.json()).then(data => {
+				// An expired or revoked token comes back as an error: keep the saved endpoint and show no lists.
+				if (!data?.success || !data?.data?.endpoint_url) {
+					setAudienceList([]);
+					return;
+				}
 
 				const endpoint_url = data.data.endpoint_url;
 				const { lists } = data.data;
-				setAttributes({ config: { ...config, endpoint_url: endpoint_url } });
-				setAudienceList(lists);
+				setAttributes({ config: { ...config, endpoint_url } });
+				setAudienceList(lists || []);
 			});
 		} catch (error) {
 			// P-03: Silenced in production
@@ -84,11 +87,8 @@ const Edit = props => {
 	// P-04: Add cleanup function for event listener
 	useEffect(() => {
 		const handler = () => fetchData();
-		window.addEventListener('mcbEvent', handler);
-		if (!isLoading) {
-			setMcbData(data);
-		}
-		return () => window.removeEventListener('mcbEvent', handler);
+		window.addEventListener('bpbfmEvent', handler);
+		return () => window.removeEventListener('bpbfmEvent', handler);
 	}, [isLoading, key]);
 
 	useEffect(() => {
@@ -130,7 +130,7 @@ const Edit = props => {
 		setAttributes({ [obj]: newObj });
 	}
 
-	const shortcode = `[mcb-block id="${currentPostId}"]`;
+	const shortcode = `[bpbfm-block id="${currentPostId}"]`;
 	if (!accessToken && !key) {
 		return <div className='authorizationBtn'>
 			<div className='buttonAuth'>
@@ -149,7 +149,6 @@ const Edit = props => {
 		return { label: audience.name, value: audience.id }
 	});
 
-	window.mcb_audience_list = audienceOpt;
 	const condiState = Array.isArray(audienceOpt) ? audienceOpt : [];
 
 	// check Audience Id 
@@ -161,20 +160,18 @@ const Edit = props => {
 	}
 	const id = `mcbMailChimp-${clientId}`;
 	return <div {...blockProps}>
-		{CPTType === 'mailchimp-block' && <ClipBoard shortcode={shortcode} />}
+		{CPTType === 'block-for-mailchimp' && <ClipBoard shortcode={shortcode} />}
 
 		<Settings attributes={attributes} setAttributes={setAttributes} clientId={clientId} activeIndex={activeIndex} setActiveIndex={setActiveIndex} audienceList={audienceList} audienceOpt={audienceOpt} updateObject={updateObject} />
 
-		{(placement === "auto-popup" || placement === "floating-bottom" || placement === "floating-top") && <div className='mcbNotice'><h2>{__('This preview is only visible in the frontend', 'block-for-mailchimp')}</h2></div>}
-
-		{(placement === "normal" || placement === "modal") &&
+		{
 			<div id={id}>
 				<Style attributes={attributes} id={id} />
 
 				<Forms attributes={attributes} apiKey={key} accessToken={accessToken}>
 					{elements?.title && <RichText tagName="h2" className='' value={content?.title} onChange={val => setAttributes({ content: { ...content, title: val } })} placeholder={__('Title Here', 'block-for-mailchimp')} inlineToolbar />}
 
-					{((theme !== "form7" && placement !== "floating-top") && elements?.desc) && <RichText tagName="p" className='' value={content?.desc} onChange={val => setAttributes({ content: { ...content, desc: val } })} placeholder={__('Description Here', 'block-for-mailchimp')} inlineToolbar />}
+					{elements?.desc && <RichText tagName="p" className='' value={content?.desc} onChange={val => setAttributes({ content: { ...content, desc: val } })} placeholder={__('Description Here', 'block-for-mailchimp')} inlineToolbar />}
 				</Forms>
 			</div>
 		}
