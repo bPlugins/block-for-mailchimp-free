@@ -59,6 +59,7 @@ if ( ! class_exists( 'BPBFM_Plugin' ) ) {
             require_once plugin_dir_path( __FILE__ ) . '/mailchimp/API.php';
             require_once plugin_dir_path( __FILE__ ) . '/includes/admin-menu.php';
             require_once plugin_dir_path( __FILE__ ) . '/shortCode.php';
+            require_once plugin_dir_path( __FILE__ ) . '/includes/legacy-api-key.php';
         }
 
         // Extending row meta
