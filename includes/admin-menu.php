@@ -7,6 +7,19 @@ if(!class_exists('BPBFM_AdminMenu')) {
         public function __construct() {
             add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
             add_action( 'admin_menu', [$this, 'adminMenu'] );
+            // WordPress 7.2+ fires wp_admin_page_not_found for an unknown admin page; older versions fire admin_page_access_denied.
+            add_action( 'wp_admin_page_not_found', [$this, 'redirectOldDashboard'] );
+            add_action( 'admin_page_access_denied', [$this, 'redirectOldDashboard'] );
+        }
+
+        // Before 1.1.20 the dashboard was at page=mcb; send old bookmarks and links to the new page.
+        public function redirectOldDashboard() {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect, nothing is changed.
+            $page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+            if ( 'mcb' === $page && current_user_can( 'manage_options' ) ) {
+                wp_safe_redirect( admin_url( 'edit.php?post_type=block-for-mailchimp&page=' . BPBFM_DASHBOARD_SLUG ) );
+                exit;
+            }
         }
 
         public function adminEnqueueScripts($hook) {

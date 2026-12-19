@@ -234,6 +234,8 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Fix: The plugin no longer deactivates itself or any other plugin, and never installs or activates plugins.
 * Fix: The shortcode copy button on the forms list and in the form editor works again.
 * Fix: Mailchimp accounts on newer data centres (us21 and above) can connect with an API key.
+* Fix: The block editor no longer breaks when a saved Mailchimp sign-in has expired.
+* Fix: Old links to the Demo & Help page keep working after the update.
 * Update: Google Fonts are no longer loaded; forms that used one now use the theme's font.
 * Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.
 * Update: New shortcode name `[bpbfm-block id=…]`; the old `[mcb-block id=…]` keeps working.
