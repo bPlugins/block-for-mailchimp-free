@@ -125,7 +125,7 @@ Every form is fully responsive and easy to customize. You can choose a layout, a
 
 = ⭐ Check out the Parent Plugin of this plugin- =
 
-🔥 **[b Blocks](https://bblockswp.com/)** – Best gutenberg blocks collections for WordPress.
+🔥 **[b Blocks](https://wordpress.org/plugins/b-blocks/)** – Best gutenberg blocks collections for WordPress.
 
 
 = ⭐ Check out our other WordPress Plugins- =
@@ -148,7 +148,7 @@ This plugin connects to the services below. Nothing is sent to any of them until
 = Mailchimp API =
 Mailchimp stores your audience and its subscribers.
 
-* **Connecting your account and loading your audiences** — once a site administrator has signed in with Mailchimp or entered an API key, each time a form is opened in the block editor the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists for the audience drop-down. Any user who can publish posts (Authors and up) can open a form; the token or key stays on your server and they receive only the audience names and IDs. Only users who can manage options can connect or disconnect Mailchimp.
+* **Connecting your account and loading your audiences** — once a site administrator has signed in with Mailchimp (sites set up with an older version may instead have a Mailchimp API key saved), each time a form is opened in the block editor the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists for the audience drop-down. Any user who can publish posts (Authors and up) can open a form; the token or key stays on your server and they receive only the audience names and IDs. Only users who can manage options can connect or disconnect Mailchimp.
 * **Subscribing a visitor** — when any visitor submits a form, the site sends the email address, first name, and last name they typed to `<data-centre>.api.mailchimp.com`, with your access token or API key, to add them to the audience you chose.
 * [Mailchimp Terms of Use](https://mailchimp.com/legal/terms/) · [Intuit Mailchimp Privacy Statement](https://www.intuit.com/privacy/statement/)
 
@@ -237,7 +237,7 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Security: Values used in the form's CSS are checked before they are output.
 * Fix: The plugin no longer deactivates itself or any other plugin, and never installs or activates plugins.
 * Fix: The shortcode copy button on the forms list and in the form editor works again.
-* Fix: Mailchimp accounts on newer data centres (us21 and above) can connect with an API key.
+* Fix: A Mailchimp API key saved by an older version now also works for accounts on newer data centres (us21 and above).
 * Fix: The block editor no longer breaks when a saved Mailchimp sign-in has expired.
 * Fix: Only administrators see the Sign in with Mailchimp button; other roles see a note asking an administrator to connect.
 * Fix: Authors and Editors can build forms again once an administrator has connected Mailchimp; they no longer see Configure.
