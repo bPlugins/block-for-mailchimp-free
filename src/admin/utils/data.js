@@ -173,7 +173,7 @@ export const welcomeInfo = (adminUrl) => ({
             type: 'update',
             list: [
                 '<strong>Security</strong>The subscribe form accepts only a valid Mailchimp audience ID and only the audience chosen for that form; old blocks no longer print an API key; the shortcode shows only this plugin\'s own published forms;',
-                '<strong>Fix</strong>The plugin no longer deactivates itself or any other plugin; the shortcode copy button works again; us21+ Mailchimp data centres can connect;',
+                '<strong>Fix</strong>The plugin no longer deactivates itself or any other plugin; the shortcode copy button works again; us21+ Mailchimp data centres can connect; only administrators see the Mailchimp sign-in button;',
                 '<strong>Update</strong>No Google Fonts; the dashboard requests nothing from other sites; new shortcode name [bpbfm-block]; removed the expired seasonal sale page;'
             ]
         },

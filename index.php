@@ -102,6 +102,8 @@ if ( ! class_exists( 'BPBFM_Plugin' ) ) {
                     'audienceIdNonce'     => wp_create_nonce( 'bpbfm_audience_ids' ),
                     'accessTokenNonce'    => wp_create_nonce( 'bpbfm_get_access_token' ),
                     'audienceListNonce'   => wp_create_nonce( 'bpbfm_audience_list' ),
+                    // Only administrators may sign in with Mailchimp; other roles see a note instead of the button.
+                    'canConnect'          => current_user_can( 'manage_options' ) ? '1' : '',
                 ] );
             }
         }

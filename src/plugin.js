@@ -17,6 +17,7 @@ const RenderPlugin = () => {
 
     const [mcbData, setMcbData] = useState({});
     const { accessToken } = mcbData || {};
+    const canConnect = !!window.bpbfmEditorData?.canConnect;
 
     const { data: firstData = {}, fetchData, isLoading: loadingOnGet } = useWPOptionQuery('mcb-email-collect');
     const { isLoading: loadingOnSet, saveData } = useWPOptionMutation('mcb-email-collect', { dataType: 'object' });
@@ -53,7 +54,7 @@ const RenderPlugin = () => {
             <PanelBody className='bPlPanelBody mcbPanelBody' title={__('Connection', 'block-for-mailchimp')} initialOpen={true}>
 
                 <div className='mcbAuthorization mt15'>
-                    {accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
+                    {!canConnect ? <p>{__('Ask an administrator to connect Mailchimp.', 'block-for-mailchimp')}</p> : accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
                         const state = generateString(15);
                         const url = `https://api.bplugins.com/mailchimp-auth/?state=${encodeURIComponent(state)}`
 
