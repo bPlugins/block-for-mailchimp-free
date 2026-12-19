@@ -7,6 +7,9 @@
     $bpbfm_attributes = $attributes;
     if ( isset( $bpbfm_attributes['config'] ) && is_array( $bpbfm_attributes['config'] ) ) {
         unset( $bpbfm_attributes['config']['apiKey'] );
+        $bpbfm_attributes['config']['sig'] = class_exists( 'BPBFM_Mailchimp_API' ) && ! empty( $bpbfm_attributes['config']['audienceId'] ) && is_string( $bpbfm_attributes['config']['audienceId'] )
+            ? BPBFM_Mailchimp_API::audienceSig( $bpbfm_attributes['config']['audienceId'] )
+            : '';
     }
     ?>
 

@@ -21,6 +21,11 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             add_action('wp_ajax_mcbSubmit_Form_AudienceId', [$this, 'mcbSubmit_Form_AudienceId']);
         }
 
+        // Signature printed with a form's audience ID; the subscribe handler accepts only an audience a published form names.
+        public static function audienceSig( $audienceId ) {
+            return wp_hash( 'bpbfm-audience|' . (string) $audienceId );
+        }
+
         // Data centre from an API key such as "abc123-us21"; '' when it is not a Mailchimp data centre.
         private function dataCenter( $apiKey ) {
             $pos = strrpos( (string) $apiKey, '-' );
@@ -159,7 +164,8 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             // S-03: Nonce from POST, S-08: Proper error response
             $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
             // 'mcbFormData' is the nonce name before 1.1.20, still accepted so pages served from a cache keep working.
-            if ( ! wp_verify_nonce( $nonce, 'bpbfm_submit_form' ) && ! wp_verify_nonce( $nonce, 'mcbFormData' ) ) {
+            $isCurrentNonce = (bool) wp_verify_nonce( $nonce, 'bpbfm_submit_form' );
+            if ( ! $isCurrentNonce && ! wp_verify_nonce( $nonce, 'mcbFormData' ) ) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
 
@@ -189,6 +195,16 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
                 wp_die();
             }
         
+            // Pages from 1.1.20 on carry a signature for their audience, so a request cannot pick another list in the account.
+            // Pages cached before 1.1.20 use the old nonce, which nothing creates any more: that path closes within 24 hours.
+            if ( $isCurrentNonce ) {
+                $sig = isset( $_POST['sig'] ) ? sanitize_text_field( wp_unslash( $_POST['sig'] ) ) : '';
+                if ( ! hash_equals( self::audienceSig( $audienceId ), $sig ) ) {
+                    echo wp_json_encode(['success' => false, 'status' => 403, 'message' => esc_html__('This form is not allowed to subscribe to that audience.', 'block-for-mailchimp')]);
+                    wp_die();
+                }
+            }
+
             if (!$email) {
                 echo wp_json_encode(['success' => false, 'status' => 511, 'message' => esc_html__('Email Address Required!', 'block-for-mailchimp')]);
                 wp_die();

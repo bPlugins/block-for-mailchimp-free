@@ -13,7 +13,7 @@ const Forms = ({ attributes, children }) => {
 	const { elements, content, placeholder, message, config, layout, popupBtn } = attributes;
 	const theme = freeTheme(attributes?.theme);
 	const placement = freePlacement(layout?.placement);
-	const { audienceId, endpoint_url } = config;
+	const { audienceId, endpoint_url, sig } = config;
 
 	const [email, setEmail] = useState("");
 	const [fName, setFName] = useState("");
@@ -52,6 +52,7 @@ const Forms = ({ attributes, children }) => {
 					action: 'bpbfm_submit_form',
 					nonce,
 					audienceId,
+					sig: sig || '',
 					email,
 					fName,
 					lName,
@@ -89,6 +90,8 @@ const Forms = ({ attributes, children }) => {
 			setLocalMessage(<p className='error'>{__('Audience Id Not Found!', 'block-for-mailchimp')}</p>);
 		} else if (status === 502) {
 			setLocalMessage(<p className='error'>{__('Invalid API Key!', 'block-for-mailchimp')}</p>);
+		} else if (status === 403) {
+			setLocalMessage(<p className='error'>{__('This form could not be sent. Please reload the page and try again.', 'block-for-mailchimp')}</p>);
 		} else if (status === 510) {
 			setLocalMessage(<p className='error'>{__('Audience ID Required!', 'block-for-mailchimp')}</p>);
 		} else {
