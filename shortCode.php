@@ -39,6 +39,7 @@ if(!class_exists("BPBFM_Custom_Post")) {
 				'show_in_rest'			=> true,							
 				'publicly_queryable'	=> false,
 				'exclude_from_search'	=> true,
+				// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- encodes the menu icon SVG above as a data URI.
 				'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),		
 				'has_archive'			=> false,
 				'hierarchical'			=> false,

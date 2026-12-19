@@ -20,3 +20,62 @@ jobs:
       - uses: wordpress/plugin-check-action@v1
         with:
           build-dir: ${{ runner.temp }}/block-for-mailchimp
+
+  # Security, database and i18n rules from the WordPress Coding Standards (see .phpcs.xml.dist). Formatting is not checked.
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: Install WordPress Coding Standards
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3 dealerdirect/phpcodesniffer-composer-installer
+
+      - name: PHPCS
+        run: '"$(composer global config bin-dir --absolute 2>/dev/null)/phpcs"'
+
+  # PHP 7.4 is the minimum (readme "Requires PHP"). PHPCompatibility 10 is the first release that knows PHP 8 syntax;
+  # it is still an alpha and needs PHPCS 4, so it is installed on its own, outside the plugin.
+  php-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: Install PHPCompatibilityWP
+        run: |
+          mkdir -p "$RUNNER_TEMP/compat" && cd "$RUNNER_TEMP/compat"
+          composer init --no-interaction --name=ci/compat
+          composer config minimum-stability alpha
+          composer config prefer-stable true
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require --no-interaction "phpcompatibility/phpcompatibility-wp:^3.0@alpha" dealerdirect/phpcodesniffer-composer-installer
+
+      - name: PHPCompatibilityWP (PHP 7.4 and later)
+        run: '"$RUNNER_TEMP/compat/vendor/bin/phpcs" --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php --ignore="*/node_modules/*,*/vendor/*" -p .'
+
+  # Every PHP file must at least parse on the oldest supported PHP.
+  php74-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: php -l
+        run: git ls-files -z '*.php' | xargs -0 -n1 php -l

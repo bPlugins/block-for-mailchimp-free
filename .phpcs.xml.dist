@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ruleset name="Block for Mailchimp">
+	<description>Security, database and i18n checks (WordPress Coding Standards 3) for the plugin's PHP. Code formatting is not checked. PHP 7.4 compatibility runs as its own CI job, because PHPCompatibility 10 needs PHPCS 4.</description>
+
+	<file>.</file>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/src/*</exclude-pattern>
+	<exclude-pattern>/build/*.asset.php</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB"/>
+	<rule ref="WordPress.WP"/>
+	<rule ref="WordPress.PHP.DevelopmentFunctions"/>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions"/>
+	<rule ref="WordPress.PHP.RestrictedPHPFunctions"/>
+	<rule ref="WordPress.PHP.DontExtract"/>
+	<rule ref="WordPress.PHP.IniSet"/>
+	<rule ref="Generic.PHP.DisallowShortOpenTag"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="block-for-mailchimp"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

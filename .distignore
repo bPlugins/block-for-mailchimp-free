@@ -17,4 +17,5 @@
 /block-for-mailchimp.zip
 /build/*.map
 /.github
+/.phpcs.xml.dist
 /.wordpress-org
