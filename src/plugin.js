@@ -54,7 +54,7 @@ const RenderPlugin = () => {
             <PanelBody className='bPlPanelBody mcbPanelBody' title={__('Connection', 'block-for-mailchimp')} initialOpen={true}>
 
                 <div className='mcbAuthorization mt15'>
-                    {!canConnect ? <p>{__('Ask an administrator to connect Mailchimp.', 'block-for-mailchimp')}</p> : accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
+                    {!canConnect ? <p>{window.bpbfmEditorData?.connection ? __('Mailchimp is connected. Only an administrator can change the connection.', 'block-for-mailchimp') : __('Ask an administrator to connect Mailchimp.', 'block-for-mailchimp')}</p> : accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
                         const state = generateString(15);
                         const url = `https://api.bplugins.com/mailchimp-auth/?state=${encodeURIComponent(state)}`
 

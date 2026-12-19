@@ -148,7 +148,7 @@ This plugin connects to the services below. Nothing is sent to any of them until
 = Mailchimp API =
 Mailchimp stores your audience and its subscribers.
 
-* **Connecting your account and loading your audiences** — once a site administrator has signed in with Mailchimp or entered an API key, each time a form is opened in the block editor the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists for the audience drop-down. Only users who can manage options can do this.
+* **Connecting your account and loading your audiences** — once a site administrator has signed in with Mailchimp or entered an API key, each time a form is opened in the block editor the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists for the audience drop-down. Any user who can edit posts can open a form; the token or key stays on your server and they receive only the audience names. Only users who can manage options can connect or disconnect Mailchimp.
 * **Subscribing a visitor** — when any visitor submits a form, the site sends the email address, first name, and last name they typed to `<data-centre>.api.mailchimp.com`, with your access token or API key, to add them to the audience you chose.
 * [Mailchimp Terms of Use](https://mailchimp.com/legal/terms/) · [Intuit Mailchimp Privacy Statement](https://www.intuit.com/privacy/statement/)
 
@@ -237,6 +237,7 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Fix: Mailchimp accounts on newer data centres (us21 and above) can connect with an API key.
 * Fix: The block editor no longer breaks when a saved Mailchimp sign-in has expired.
 * Fix: Only administrators see the Sign in with Mailchimp button; other roles see a note asking an administrator to connect.
+* Fix: Editors and other users who can edit posts can build forms again once an administrator has connected Mailchimp; they no longer see Configure.
 * Fix: Old links to the Demo & Help page keep working after the update.
 * Update: Google Fonts are no longer loaded; forms that used one now use the theme's font.
 * Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.

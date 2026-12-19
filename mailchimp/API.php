@@ -21,6 +21,26 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             add_action('wp_ajax_mcbSubmit_Form_AudienceId', [$this, 'mcbSubmit_Form_AudienceId']);
         }
 
+        // The saved Mailchimp connection: [ API key, OAuth access token ], each '' when not set.
+        public static function storedCredentials() {
+            $info = json_decode( (string) get_option( 'mcb-email-collect' ), true );
+            return [
+                is_array( $info ) && is_string( $info['key'] ?? null ) ? $info['key'] : '',
+                is_array( $info ) && is_string( $info['accessToken'] ?? null ) ? $info['accessToken'] : '',
+            ];
+        }
+
+        // Audience names and IDs only: what the block's audience drop-down needs, nothing more about the account.
+        private function audienceSummary( $data ) {
+            $lists = [];
+            foreach ( ( is_array( $data ) && is_array( $data['lists'] ?? null ) ) ? $data['lists'] : [] as $list ) {
+                if ( isset( $list['id'], $list['name'] ) ) {
+                    $lists[] = [ 'id' => (string) $list['id'], 'name' => (string) $list['name'] ];
+                }
+            }
+            return $lists;
+        }
+
         // Signature printed with a form's audience ID; the subscribe handler accepts only an audience a published form names.
         public static function audienceSig( $audienceId ) {
             return wp_hash( 'bpbfm-audience|' . (string) $audienceId );
@@ -40,8 +60,8 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
          * S-07: Changed wp_remote_get to wp_safe_remote_get.
          */
         public function mcbAudienceList() {
-            // S-01: Capability check
-            if ( ! current_user_can( 'manage_options' ) ) {
+            // Anyone who can edit posts may list the audiences, so editors can build forms too; the token never reaches them.
+            if ( ! current_user_can( 'edit_posts' ) ) {
                 wp_send_json_error( esc_html__( 'Unauthorized', 'block-for-mailchimp' ), 403 );
             }
 
@@ -58,13 +78,11 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
         
-            // Check if the access token parameter exists (S-03: now from POST)
-            if (!isset($_POST['accessToken'])) {
+            // Administrators may pass the token they just signed in with; everyone else uses the saved one.
+            $accessToken = current_user_can( 'manage_options' ) && ! empty( $_POST['accessToken'] ) ? sanitize_text_field( wp_unslash( $_POST['accessToken'] ) ) : self::storedCredentials()[1];
+            if ( '' === $accessToken ) {
                 wp_send_json_error( esc_html__( 'Access token is required', 'block-for-mailchimp' ), 400 );
             }
-        
-            // Unslash and sanitize the access token
-            $accessToken = sanitize_text_field(wp_unslash($_POST['accessToken']));
         
             // Make the first API request to get metadata
             $response = wp_safe_remote_get("https://login.mailchimp.com/oauth2/metadata", [
@@ -104,13 +122,12 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
                     wp_send_json_error( esc_html__( 'Failed to fetch audience lists from Mailchimp', 'block-for-mailchimp' ), 500 );
                 }
         
-                $body = wp_remote_retrieve_body($response);
-                $data = json_decode($body, true);
-        
-                // Include the endpoint URL in the response
-                $data['endpoint_url'] = esc_url($url);
+                $data = json_decode( wp_remote_retrieve_body( $response ), true );
 
-                wp_send_json_success($data);
+                wp_send_json_success( [
+                    'lists'        => $this->audienceSummary( $data ),
+                    'endpoint_url' => esc_url_raw( $url ),
+                ] );
             } else {
                 wp_send_json_error( esc_html__( 'Invalid response from Mailchimp', 'block-for-mailchimp' ), 500 );
             }
@@ -268,8 +285,8 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
          */
         public function mcbSubmit_Form_AudienceId()
         {
-            // S-01: Capability check
-            if ( ! current_user_can( 'manage_options' ) ) {
+            // Anyone who can edit posts may list the audiences; only administrators may try a key of their own.
+            if ( ! current_user_can( 'edit_posts' ) ) {
                 wp_send_json_error( esc_html__( 'Unauthorized', 'block-for-mailchimp' ), 403 );
             }
 
@@ -278,8 +295,7 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
                 wp_send_json_error( esc_html__( 'Security check failed.', 'block-for-mailchimp' ), 403 );
             }
 
-            // S-03: API key from POST
-            $apiKey = isset( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : '';
+            $apiKey = current_user_can( 'manage_options' ) && ! empty( $_POST['apiKey'] ) ? sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) : self::storedCredentials()[0];
             $dc = $this->dataCenter( $apiKey );
 
             if (!$dc) {
@@ -296,7 +312,7 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             if ( is_wp_error( $res ) ) {
                 wp_send_json_error( esc_html__( 'Something went wrong!', 'block-for-mailchimp' ), 500 );
             }
-            wp_send_json_success( wp_remote_retrieve_body( $res ) );
+            wp_send_json_success( [ 'lists' => $this->audienceSummary( json_decode( wp_remote_retrieve_body( $res ), true ) ) ] );
         }
     }
     new BPBFM_Mailchimp_API();

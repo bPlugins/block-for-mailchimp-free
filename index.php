@@ -104,8 +104,18 @@ if ( ! class_exists( 'BPBFM_Plugin' ) ) {
                     'audienceListNonce'   => wp_create_nonce( 'bpbfm_audience_list' ),
                     // Only administrators may sign in with Mailchimp; other roles see a note instead of the button.
                     'canConnect'          => current_user_can( 'manage_options' ) ? '1' : '',
+                    // How the site is connected ('oauth', 'apikey' or ''), never the token or key: lets editors build forms.
+                    'connection'          => $this->connectionType(),
                 ] );
             }
+        }
+
+        private function connectionType() {
+            if ( ! class_exists( 'BPBFM_Mailchimp_API' ) ) {
+                return '';
+            }
+            list( $key, $accessToken ) = BPBFM_Mailchimp_API::storedCredentials();
+            return $accessToken ? 'oauth' : ( $key ? 'apikey' : '' );
         }
 
         // Shortcode copy button on the plugin's own list screen

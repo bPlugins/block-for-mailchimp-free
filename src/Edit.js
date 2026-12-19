@@ -35,6 +35,8 @@ const Edit = props => {
 	const { isLoading: loadingOnSet } = useWPOptionMutation('mcb-email-collect', { dataType: 'object' });
 	const { data = {}, fetchData, isLoading } = useWPOptionQuery('mcb-email-collect');
 	const { key, accessToken } = data || {};
+	// Only administrators can read the saved token or key; for other roles the server says how the site is connected.
+	const serverConnection = window.bpbfmEditorData?.connection || '';
 
 	// get Audience Id 
 	const getAudienceId = async () => {
@@ -45,11 +47,10 @@ const Edit = props => {
 				body: new URLSearchParams({
 					action: 'bpbfm_audience_ids',
 					nonce: window.bpbfmEditorData?.audienceIdNonce,
-					apiKey: key || apiKey
+					apiKey: key || apiKey || ''
 				})
 			}).then(res => res.json()).then(data => {
-				const body = 'string' === typeof data?.data ? JSON.parse(data.data) : data?.data;
-				setAudienceList(body?.lists || []);
+				setAudienceList(data?.success && Array.isArray(data?.data?.lists) ? data.data.lists : []);
 			});
 		} catch (error) {
 			// P-03: Silenced in production
@@ -65,7 +66,7 @@ const Edit = props => {
 				body: new URLSearchParams({
 					action: 'bpbfm_audience_list',
 					nonce: window.bpbfmEditorData?.audienceListNonce,
-					accessToken
+					accessToken: accessToken || ''
 				})
 			}).then(res => res.json()).then(data => {
 				// An expired or revoked token comes back as an error: keep the saved endpoint and show no lists.
@@ -104,15 +105,18 @@ const Edit = props => {
 	}, [loadingOnSet]);
 
 	useEffect(() => {
-		if (accessToken) {
+		if (isLoading) {
+			return;
+		}
+		if (accessToken || (!key?.length && !apiKey?.length && 'oauth' === serverConnection)) {
 			getAudienceList();
-		} else if (key?.length || apiKey?.length) {
+		} else if (key?.length || apiKey?.length || 'apikey' === serverConnection) {
 			getAudienceId();
 		}
 		else {
 			setAudienceList([]);
 		}
-	}, [accessToken, key, apiKey]);
+	}, [accessToken, key, apiKey, isLoading]);
 
 	// Loadding check 
 	if (isLoading) {
@@ -131,7 +135,7 @@ const Edit = props => {
 	}
 
 	const shortcode = `[bpbfm-block id="${currentPostId}"]`;
-	if (!accessToken && !key) {
+	if (!accessToken && !key && !serverConnection) {
 		return <div className='authorizationBtn'>
 			<div className='buttonAuth'>
 				<div className="content" onClick={() => {
