@@ -104,8 +104,10 @@ if ( ! class_exists( 'BPBFM_Plugin' ) ) {
                     'audienceListNonce'   => wp_create_nonce( 'bpbfm_audience_list' ),
                     // Only administrators may sign in with Mailchimp; other roles see a note instead of the button.
                     'canConnect'          => current_user_can( 'manage_options' ) ? '1' : '',
-                    // How the site is connected ('oauth', 'apikey' or ''), never the token or key: lets editors build forms.
-                    'connection'          => $this->connectionType(),
+                    // How the site is connected ('oauth', 'apikey' or ''), never the token or key: lets Authors and Editors build forms.
+                    // Contributors may not list the audiences, so for them only whether the site is connected.
+                    'connection'          => current_user_can( 'publish_posts' ) ? $this->connectionType() : '',
+                    'connected'           => '' !== $this->connectionType() ? '1' : '',
                 ] );
             }
         }

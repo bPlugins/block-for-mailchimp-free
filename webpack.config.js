@@ -1,6 +1,7 @@
 const path = require('path');
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const ScopeBplCssPlugin = require('./tools/scope-bpl-css');
 
 // The shared bpl-tools library sits next to this plugin (see "Build from source" in readme.txt); BPL_TOOLS_PATH can point elsewhere.
 const bplTools = process.env.BPL_TOOLS_PATH || path.resolve(__dirname, '../bpl-tools');
@@ -42,7 +43,9 @@ module.exports = {
 	},
 	plugins: [
 		...plugins,
-		new ESLintPlugin()
+		new ESLintPlugin(),
+		// bpl-tools' global editor rules (spacing utilities, canvas width) are limited to this plugin's own UI.
+		new ScopeBplCssPlugin(['index.css'])
 	],
 	optimization: {}
 };

@@ -57,8 +57,9 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
          * S-07: Changed wp_remote_get to wp_safe_remote_get.
          */
         public function mcbAudienceList() {
-            // Anyone who can edit posts may list the audiences, so editors can build forms too; the token never reaches them.
-            if ( ! current_user_can( 'edit_posts' ) ) {
+            // Users who can publish posts (Authors and up) may list the audiences, so they can build forms; the token never reaches them.
+            // Contributors cannot: a form's signed audience ID would let them subscribe people to any list once they knew its ID.
+            if ( ! current_user_can( 'publish_posts' ) ) {
                 wp_send_json_error( esc_html__( 'Unauthorized', 'block-for-mailchimp' ), 403 );
             }
 
@@ -282,8 +283,8 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
          */
         public function mcbSubmit_Form_AudienceId()
         {
-            // Anyone who can edit posts may list the audiences; only administrators may try a key of their own.
-            if ( ! current_user_can( 'edit_posts' ) ) {
+            // Users who can publish posts may list the audiences (see mcbAudienceList); only administrators may try a key of their own.
+            if ( ! current_user_can( 'publish_posts' ) ) {
                 wp_send_json_error( esc_html__( 'Unauthorized', 'block-for-mailchimp' ), 403 );
             }
 
