@@ -87,7 +87,7 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
         <PanelBody className='bPlPanelBody' title={__('Themes', 'block-for-mailchimp')} initialOpen={false}>
 
             <SelectControl label={__('Select Theme', 'block-for-mailchimp')} labelPosition="side" value={theme} options={options?.forms} onChange={(val) => { setAttributes({ theme: val, ...checkTheme(val), ...checkLayout(placement, val) }) }} />
-            <div className="bpNotice"> {notice} {__('Some settings/options will be changed while changing the theme.', 'block-for-mailchimp')}</div>
+            <div className="bpbfmNotice"> {notice} {__('Some settings/options will be changed while changing the theme.', 'block-for-mailchimp')}</div>
 
             {
                 placement === "normal" && <>
@@ -103,7 +103,7 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
                         <p></p>
                         <BDevice device={themeWidthDevice} onChange={val => setThemeWidthDevice(val)} />
                     </PanelRow>
-                    <PanelRow className='themeAlign m0'>
+                    <PanelRow className='bpbfmThemeAlign m0'>
                         <Label className="m0" mt='0'>{__('Align:', 'block-for-mailchimp')}</Label>
                         <BtnGroup value={themeAlign[themeWidthDevice]} onChange={val => setAttributes({ themeAlign: { ...themeAlign, [themeWidthDevice]: val } })} options={aligns} isIcon={true} />
                     </PanelRow>

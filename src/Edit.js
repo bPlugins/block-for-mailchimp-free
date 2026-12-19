@@ -136,7 +136,7 @@ const Edit = props => {
 
 	const shortcode = `[bpbfm-block id="${currentPostId}"]`;
 	if (!accessToken && !key && !serverConnection) {
-		return <div className='authorizationBtn'>
+		return <div className='bpbfmAuthorizationBtn'>
 			<div className='buttonAuth'>
 				<div className="content" onClick={() => {
 					wp.data.dispatch('core/edit-post').openGeneralSidebar('mcb-mailchimp/mcb-mailchimp');

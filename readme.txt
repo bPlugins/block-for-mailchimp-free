@@ -240,6 +240,7 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Fix: Editors and other users who can edit posts can build forms again once an administrator has connected Mailchimp; they no longer see Configure.
 * Fix: Old links to the Demo & Help page keep working after the update.
 * Update: Google Fonts are no longer loaded; forms that used one now use the theme's font.
+* Update: The form's stylesheet no longer changes anything outside the form (removed page-wide smooth scrolling and a Dashicons font rule).
 * Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.
 * Update: New shortcode name `[bpbfm-block id=…]`; the old `[mcb-block id=…]` keeps working.
 * Update: Removed the expired seasonal sale page and banner.

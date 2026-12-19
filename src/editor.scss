@@ -1,10 +1,5 @@
 $primaryColor: #4527a4;
 
-// Custom
-.bdbNowEditing {
-	outline: 2px solid $primaryColor;
-}
-
 .mcbPanelBody {
 	.components-base-control__field {
 		flex-direction: column;
@@ -159,7 +154,7 @@ $primaryColor: #4527a4;
 	}
 }
 
-.themeAlign.m0 {
+.bpbfmThemeAlign.m0 {
 	margin: 0;
 }
 
@@ -185,7 +180,7 @@ $primaryColor: #4527a4;
 }
 
 
-.authorizationBtn {
+.bpbfmAuthorizationBtn {
 	background: rgba(0, 0, 0, 0.0901960784);
 	padding: 15px 0px;
 	border-radius: 3px;
@@ -263,7 +258,7 @@ $primaryColor: #4527a4;
 }
 
 
-.bpNotice {
+.bpbfmNotice {
 	display: flex;
 
 	font-size: 14px;
