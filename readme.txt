@@ -1,5 +1,5 @@
 === Block for Mailchimp – Add Email Subscription Forms and Collect Leads ===
-Contributors: bplugins, abuhayat, btechnologies, freemius
+Contributors: bplugins, abuhayat, btechnologies
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, mailchimp, email, marketing, newsletter
 Requires at least: 6.5
@@ -158,12 +158,6 @@ Mailchimp sign-in (OAuth) goes through a small service run by bPlugins, the plug
 * When a site administrator clicks **Sign in with Mailchimp**, a popup opens `api.bplugins.com/mailchimp-auth/` with a random one-time code. After the administrator approves access on Mailchimp, the site sends that code to `api.bplugins.com/wp-json/mailchimp/v1/get-token/` and receives the Mailchimp access token, which then passes through the bPlugins server. Nothing else from your site is sent.
 * [bPlugins Terms of Service](https://bplugins.com/terms/) · [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/)
 
-= Freemius (through api.bplugins.com and wp.freemius.com) =
-Optional usage tracking, used to improve the plugin.
-
-* Only after a site administrator agrees on the opt-in screen, the site sends its URL, admin URL, name and language; the WordPress, PHP and plugin versions; the administrator's first name, last name and email; an anonymous site ID; and later the plugin's activation and deactivation events, to `api.bplugins.com` and `wp.freemius.com`. Skipping the opt-in sends nothing. The choice can be changed later from the plugin's **Opt In / Opt Out** link on the Plugins screen.
-* [Freemius Terms of Service](https://freemius.com/terms/) · [Freemius Privacy Policy](https://freemius.com/privacy/) · [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/)
-
 = Links to other sites =
 The dashboard (Mailchimp › Demo & Help) and the block settings contain ordinary links to bplugins.com, wordpress.org, youtube.com, and facebook.com. Nothing is requested from those sites unless you click a link, and every image on the dashboard is bundled with the plugin.
 
@@ -244,6 +238,7 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.
 * Update: New shortcode name `[bpbfm-block id=…]`; the old `[mcb-block id=…]` keeps working.
 * Update: Removed the expired seasonal sale page and banner.
+* Update: Removed the Freemius opt-in and usage tracking; the plugin collects no usage data.
 * Update: Requires PHP 7.4.
 * Update: Readme lists the external services the plugin uses and how to build it from source.
 
@@ -369,7 +364,6 @@ The built files in `build/` are compiled from the source code in these public re
 = Libraries =
 
 * **bpl-tools** — https://github.com/bPlugins/bpl-tools — GPL-2.0-or-later. Editor controls and dashboard components, compiled into `build/`.
-* **Freemius Lite SDK** — https://github.com/bPlugins/freemius-lite-sdk — GPL-2.0-or-later. The optional usage-tracking opt-in, in `vendor/freemius-lite/` (see External services).
 * **DOMPurify** — https://github.com/cure53/DOMPurify — Apache-2.0 or MPL-2.0. Cleans the form title and description before they are shown.
 * **Immer** — https://github.com/immerjs/immer — MIT. Updates block settings in the editor.
 * **React Router** — https://github.com/remix-run/react-router — MIT. Page navigation inside the dashboard.

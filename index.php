@@ -16,9 +16,9 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Another copy of this plugin, or the Pro version, is already loaded: let it run alone. Nothing is deactivated.
-// The function and class below are declared inside if-blocks on purpose: PHP would otherwise declare them before this check runs.
-if ( function_exists( 'bpbfm_fs' ) || function_exists( 'mcb_fs' ) || class_exists( 'BPBFM_Plugin' ) ) {
+// Another copy of this plugin, or the Pro version (which defines mcb_fs), is already loaded: let it run alone. Nothing is deactivated.
+// The class below is declared inside an if-block on purpose: PHP would otherwise declare it before this check runs.
+if ( function_exists( 'mcb_fs' ) || class_exists( 'BPBFM_Plugin' ) ) {
     return;
 }
 
@@ -28,37 +28,6 @@ define( 'BPBFM_DIR', plugin_dir_url( __FILE__ ) );
 define( 'BPBFM_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BPBFM_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
 define( 'BPBFM_DASHBOARD_SLUG', 'bpbfm-dashboard' );
-
-// Create a helper function for easy SDK access.
-if ( ! function_exists( 'bpbfm_fs' ) ) {
-    function bpbfm_fs() {
-        global $bpbfm_fs;
-        if ( !isset( $bpbfm_fs ) ) {
-            // Include Freemius SDK.
-            require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
-
-            $bpbfm_config = array(
-                'id'                  => '16870',
-                'slug'                => 'block-for-mailchimp',
-                'type'                => 'plugin',
-                'public_key'          => 'pk_be17ce2b79a810296764efd7ca327',
-                'is_premium'          => false,
-                'menu'                => array(
-                    'slug'           => 'edit.php?post_type=block-for-mailchimp',
-                    'first-path'     => 'edit.php?post_type=block-for-mailchimp&page=' . BPBFM_DASHBOARD_SLUG,
-                    'support'        => false,
-                ),
-            );
-            $bpbfm_fs = fs_lite_dynamic_init( $bpbfm_config );
-        }
-        return $bpbfm_fs;
-    }
-}
-
-// Init Freemius.
-bpbfm_fs();
-// Signal that SDK was initiated.
-do_action( 'bpbfm_fs_loaded' );
 
 // Mailchimp block
 if ( ! class_exists( 'BPBFM_Plugin' ) ) {
