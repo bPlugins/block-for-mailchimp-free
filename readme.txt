@@ -233,7 +233,7 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Security: The subscribe form now accepts only a valid Mailchimp audience ID, so a request can no longer reach any other Mailchimp endpoint.
 * Security: The subscribe form now adds an email only to the audience chosen for that form, not to any other list in the connected Mailchimp account.
 * Security: A Mailchimp API key saved in a block by an old version is no longer printed in the page, and is removed from the saved block content (revisions included) once after the update. If the site had no Mailchimp connection of its own, that key becomes the site's key, so the forms keep working.
-* Security: The `[bpbfm-block]` / `[mcb-block]` shortcode now shows only this plugin's own published forms.
+* Security: The `[mcb-block]` shortcode now shows only this plugin's own published forms.
 * Security: Values used in the form's CSS are checked before they are output.
 * Fix: The plugin no longer deactivates itself or any other plugin, and never installs or activates plugins.
 * Fix: The shortcode copy button on the forms list and in the form editor works again.
@@ -245,7 +245,6 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 * Update: Google Fonts are no longer loaded; forms that used one now use the theme's font.
 * Update: The form's stylesheet no longer changes anything outside the form (removed page-wide smooth scrolling and a Dashicons font rule).
 * Update: The dashboard no longer embeds demos, videos, or the checkout and no longer requests anything from other sites; demos and pricing open on bplugins.com in a new tab.
-* Update: New shortcode name `[bpbfm-block id=…]`; the old `[mcb-block id=…]` keeps working.
 * Update: Removed the expired seasonal sale page and banner.
 * Update: Removed the Freemius opt-in and usage tracking; the plugin collects no usage data.
 * Update: Requires PHP 7.4.
@@ -352,10 +351,10 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 == Upgrade Notice ==
 
 = 1.1.21 =
-Security update: please update. Includes every change from 1.1.20: Google Fonts are no longer loaded, and the shortcode is now `[bpbfm-block]` (the old `[mcb-block]` still works). Full-width forms now span the page.
+Security update: please update. Includes every change from 1.1.20: Google Fonts are no longer loaded. Full-width forms now span the page.
 
 = 1.1.20 =
-Security update: please update. Google Fonts are no longer loaded, and the shortcode is now `[bpbfm-block]` (the old `[mcb-block]` still works).
+Security update: please update. Google Fonts are no longer loaded.
 
 
 == Source Code ==

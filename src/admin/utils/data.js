@@ -103,12 +103,12 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the post. Return to the Mailchimp forms list — the shortcode <code>[bpbfm-block id=2404]</code> is shown in the list table. Click it to copy to clipboard.'
+                        body: 'Publish the post. Return to the Mailchimp forms list — the shortcode <code>[mcb-block id=2404]</code> is shown in the list table. Click it to copy to clipboard.'
                     },
                     {
                         num: 4,
                         title: 'Paste Anywhere',
-                        body: 'Paste the copied shortcode (e.g. <code>[bpbfm-block id=2404]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.'
+                        body: 'Paste the copied shortcode (e.g. <code>[mcb-block id=2404]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block.'
                     }
                 ]
             },
@@ -131,7 +131,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Enter & Preview',
-                        body: 'Type <code>[bpbfm-block id=2404]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the form.'
+                        body: 'Type <code>[mcb-block id=2404]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the form.'
                     }
                 ]
             },
@@ -154,7 +154,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Render via do_shortcode',
-                        body: 'Add <code>&lt;?php echo do_shortcode(\'[bpbfm-block id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
+                        body: 'Add <code>&lt;?php echo do_shortcode(\'[mcb-block id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
                     }
                 ]
             }
@@ -175,7 +175,7 @@ export const welcomeInfo = (adminUrl) => ({
             list: [
                 '<strong>Security</strong>The subscribe form accepts only a valid Mailchimp audience ID and only the audience chosen for that form; old blocks no longer print or store an API key; the shortcode shows only this plugin\'s own published forms;',
                 '<strong>Fix</strong>The plugin no longer deactivates itself or any other plugin; the shortcode copy button works again; us21+ Mailchimp data centres can connect; only administrators see the Mailchimp sign-in button; authors and editors can build forms once Mailchimp is connected;',
-                '<strong>Update</strong>No Google Fonts; the dashboard requests nothing from other sites; new shortcode name [bpbfm-block]; removed the expired seasonal sale page;'
+                '<strong>Update</strong>No Google Fonts; the dashboard requests nothing from other sites; removed the expired seasonal sale page;'
             ]
         },
         {

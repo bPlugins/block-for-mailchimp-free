@@ -134,7 +134,7 @@ const Edit = props => {
 		setAttributes({ [obj]: newObj });
 	}
 
-	const shortcode = `[bpbfm-block id="${currentPostId}"]`;
+	const shortcode = `[mcb-block id="${currentPostId}"]`;
 	if (!accessToken && !key && !serverConnection) {
 		return <div className='bpbfmAuthorizationBtn'>
 			<div className='buttonAuth'>

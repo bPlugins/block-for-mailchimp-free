@@ -9,8 +9,6 @@ if(!class_exists("BPBFM_Custom_Post")) {
 		
 		public function __construct(){
 			add_action( 'init', [$this, 'onInit'], 20 );
-			add_shortcode( 'bpbfm-block', [$this, 'onAddShortcode'] );
-			// Old name, kept so shortcodes already placed on sites keep working.
 			add_shortcode( 'mcb-block', [$this, 'onAddShortcode'] );
 			add_filter( 'manage_block-for-mailchimp_posts_columns', [$this, 'manageMCBPostsColumns'], 10 );
 			add_action( 'manage_block-for-mailchimp_posts_custom_column', [$this, 'manageMCBPostsCustomColumns'], 10, 2 );
@@ -54,7 +52,7 @@ if(!class_exists("BPBFM_Custom_Post")) {
 		/**
 		 * B-01: Validate shortcode attributes with shortcode_atts() and absint().
 		 */
-		public function onAddShortcode( $atts, $content = '', $tag = 'bpbfm-block' ) {
+		public function onAddShortcode( $atts, $content = '', $tag = 'mcb-block' ) {
 			$atts = shortcode_atts( array( 'id' => 0 ), $atts, $tag );
 			$post_id = absint( $atts['id'] );
 
@@ -98,7 +96,7 @@ if(!class_exists("BPBFM_Custom_Post")) {
 				printf(
 					'<div class="bpbfmFrontShortcode" id="bpbfmFrontShortcode-%1$s"><input value="%2$s" readonly><span class="tooltip">%3$s</span></div>',
 					esc_attr( $post_id ),
-					esc_attr( '[bpbfm-block id=' . $post_id . ']' ),
+					esc_attr( '[mcb-block id=' . $post_id . ']' ),
 					esc_html__( 'Copy To Clipboard', 'block-for-mailchimp' )
 				);
 			}
