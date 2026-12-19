@@ -16,10 +16,10 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
     return <>
         <HelpPanel slug="block-for-mailchimp" docsLink="https://bplugins.com/docs/mailchimp-block" />
 
-        <PanelBody className='bPlPanelBody mcbPanelBody' title={__('Config', 'block-for-mailchimp')} initialOpen={false}>
-            <div className='mcbConfigApiKey'>
-                <button className='mcbBtn' onClick={() => {
-                    wp.data.dispatch('core/edit-post').openGeneralSidebar('mcb-mailchimp/mcb-mailchimp');
+        <PanelBody className='bPlPanelBody bpbfmPanelBody' title={__('Config', 'block-for-mailchimp')} initialOpen={false}>
+            <div className='bpbfmConfigApiKey'>
+                <button className='bpbfmBtn' onClick={() => {
+                    wp.data.dispatch('core/edit-post').openGeneralSidebar('bpbfm-mailchimp/bpbfm-mailchimp');
                 }} >{__('Connection', 'block-for-mailchimp')}</button>
             </div>
             <SelectControl className='' label={__('Select Audience', 'block-for-mailchimp')} options={[{ label: 'Select', value: '' }, ...audienceOpt]} value={config?.audienceId} onChange={(val) => { setAttributes({ config: { ...config, audienceId: val } }); }} />

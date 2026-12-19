@@ -1,6 +1,6 @@
 $primaryColor: #4527a4;
 
-.mcbPanelBody {
+.bpbfmPanelBody {
 	.components-base-control__field {
 		flex-direction: column;
 	}
@@ -49,37 +49,11 @@ $primaryColor: #4527a4;
 	}
 }
 
-.mcbWar {
-
-	padding: 10px 0px;
-
-	h2 {
-		font-size: 20px;
-		font-weight: 400;
-		color: #000;
-		margin: 0px;
-		margin-bottom: 10px;
-	}
-
-
-	button {
-		border: 1px solid #4527a4 !important;
-		box-shadow: 1px 1px 0px 1px #4527a4 !important;
-		padding: 5px 10px !important;
-		border-radius: 3px !important;
-		font-size: 14px !important;
-		text-decoration: none !important;
-		color: #000;
-		cursor: pointer;
-	}
-}
-
-.mcbLoading {
+.bpbfmLoading {
 	text-align: center;
 }
 
-.mcbNotice,
-.mcbWar {
+.bpbfmAudienceNotice {
 	background: #00000017;
 	padding: 50px;
 	border-radius: 4px;
@@ -140,7 +114,7 @@ $primaryColor: #4527a4;
 
 }
 
-.mcbConfigApiKey {
+.bpbfmConfigApiKey {
 	button {
 		border: 1px solid #4527a4 !important;
 		box-shadow: 1px 1px 0px 1px #4527a4 !important;
@@ -158,8 +132,8 @@ $primaryColor: #4527a4;
 	margin: 0;
 }
 
-.mcbAuthorization {
-	.mcbAuthBtn {
+.bpbfmAuthorization {
+	.bpbfmAuthBtn {
 		border: 1px solid #4527a4;
 		font-size: 14px;
 		font-weight: 500;

@@ -48,13 +48,13 @@ const RenderPlugin = () => {
     }
 
     return <>
-        <PluginSidebarMoreMenuItem target='mail-collections'>{__('MailChimp', 'block-for-mailchimp')}</PluginSidebarMoreMenuItem>
+        <PluginSidebarMoreMenuItem target='bpbfm-mailchimp'>{__('MailChimp', 'block-for-mailchimp')}</PluginSidebarMoreMenuItem>
 
-        <PluginSidebar className='bPlPluginSidebar' name='mcb-mailchimp' title={__('MailChimp', 'block-for-mailchimp')}>
-            <PanelBody className='bPlPanelBody mcbPanelBody' title={__('Connection', 'block-for-mailchimp')} initialOpen={true}>
+        <PluginSidebar className='bPlPluginSidebar' name='bpbfm-mailchimp' title={__('MailChimp', 'block-for-mailchimp')}>
+            <PanelBody className='bPlPanelBody bpbfmPanelBody' title={__('Connection', 'block-for-mailchimp')} initialOpen={true}>
 
-                <div className='mcbAuthorization mt15'>
-                    {!canConnect ? <p>{window.bpbfmEditorData?.connection ? __('Mailchimp is connected. Only an administrator can change the connection.', 'block-for-mailchimp') : __('Ask an administrator to connect Mailchimp.', 'block-for-mailchimp')}</p> : accessToken ? <Button onClick={unAuthorized} className="mcbAuthBtn ">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='mcbAuthBtn' onClick={async () => {
+                <div className='bpbfmAuthorization mt15'>
+                    {!canConnect ? <p>{window.bpbfmEditorData?.connection ? __('Mailchimp is connected. Only an administrator can change the connection.', 'block-for-mailchimp') : __('Ask an administrator to connect Mailchimp.', 'block-for-mailchimp')}</p> : accessToken ? <Button onClick={unAuthorized} className="bpbfmAuthBtn">{__('Sign Out', 'block-for-mailchimp')}</Button> : <Button className='bpbfmAuthBtn' onClick={async () => {
                         const state = generateString(15);
                         const url = `https://api.bplugins.com/mailchimp-auth/?state=${encodeURIComponent(state)}`
 
@@ -84,7 +84,7 @@ const RenderPlugin = () => {
     </>
 };
 
-registerPlugin('mcb-mailchimp', {
+registerPlugin('bpbfm-mailchimp', {
     icon: icons.mailchimp,
     render: RenderPlugin
 });

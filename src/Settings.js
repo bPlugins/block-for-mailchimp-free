@@ -27,7 +27,7 @@ const Settings = ({ attributes, setAttributes, audienceOpt, updateObject }) => {
 
 	return <>
 		<InspectorControls>
-			<TabPanel className='bPlTabPanel mcbTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
+			<TabPanel className='bPlTabPanel bpbfmTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={() => tabController()}>{tab => <>
 				{'general' === tab.name && <>
 					<General {...generalProps} />
 				</>}

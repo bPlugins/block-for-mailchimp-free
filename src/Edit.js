@@ -120,7 +120,7 @@ const Edit = props => {
 
 	// Loadding check 
 	if (isLoading) {
-		return <div className='mcbLoading'>{icons.preloader}</div>
+		return <div className='bpbfmLoading'>{icons.preloader}</div>
 	}
 
 	const updateObject = (obj, key, val, otherKey = null) => {
@@ -139,7 +139,7 @@ const Edit = props => {
 		return <div className='bpbfmAuthorizationBtn'>
 			<div className='buttonAuth'>
 				<div className="content" onClick={() => {
-					wp.data.dispatch('core/edit-post').openGeneralSidebar('mcb-mailchimp/mcb-mailchimp');
+					wp.data.dispatch('core/edit-post').openGeneralSidebar('bpbfm-mailchimp/bpbfm-mailchimp');
 				}}>
 					<div className="text">{__('Configure', 'block-for-mailchimp')}</div>
 					<div className="icon">{rightIcon}</div>
@@ -157,7 +157,7 @@ const Edit = props => {
 
 	// check Audience Id 
 	if (audienceId === '') {
-		return <div className='mcbNotice'>
+		return <div className='bpbfmAudienceNotice'>
 			<h2>{__('You must select an audience', 'block-for-mailchimp')}</h2>
 			<SelectControl className='' label={__('Select Audience', 'block-for-mailchimp')} options={[{ label: 'Select', value: '' }, ...condiState]} value={config?.audienceId} onChange={(val) => { setAttributes({ config: { ...config, audienceId: val } }); }} />
 		</div>

@@ -95,7 +95,7 @@ if(!class_exists("BPBFM_Custom_Post")) {
 			$post_id = absint( $post_ID );
 			if ( 'shortcode' === $column_name ) {
 				printf(
-					'<div class="mcbFrontShortcode" id="mcbFrontShortcode-%1$s"><input value="%2$s" readonly><span class="tooltip">%3$s</span></div>',
+					'<div class="bpbfmFrontShortcode" id="bpbfmFrontShortcode-%1$s"><input value="%2$s" readonly><span class="tooltip">%3$s</span></div>',
 					esc_attr( $post_id ),
 					esc_attr( '[bpbfm-block id=' . $post_id . ']' ),
 					esc_html__( 'Copy To Clipboard', 'block-for-mailchimp' )

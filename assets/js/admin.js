@@ -1,6 +1,6 @@
 // Copies a form's shortcode from the list screen when its field is clicked.
 document.addEventListener('click', function (event) {
-	var input = event.target.closest ? event.target.closest('.mcbFrontShortcode input') : null;
+	var input = event.target.closest ? event.target.closest('.bpbfmFrontShortcode input') : null;
 	if (!input) {
 		return;
 	}

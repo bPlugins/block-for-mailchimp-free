@@ -13,12 +13,9 @@ if(!class_exists('BPBFM_Mailchimp_API')) {
             add_action('wp_ajax_nopriv_bpbfm_submit_form', [$this, 'mcbSubmit_Form_Data']);
             add_action('wp_ajax_bpbfm_audience_ids', [$this, 'mcbSubmit_Form_AudienceId']);
 
-            // Old action names, kept so pages cached before 1.1.20 keep working.
-            add_action('wp_ajax_mcbAudienceList', [$this, 'mcbAudienceList']);
-            add_action('wp_ajax_mcb_get_access_token', [$this, 'mcb_get_access_token']);
+            // Old subscribe action name, kept so pages cached before 1.1.20 keep working.
             add_action('wp_ajax_mcbSubmit_Form_Data', [$this, 'mcbSubmit_Form_Data']);
             add_action('wp_ajax_nopriv_mcbSubmit_Form_Data', [$this, 'mcbSubmit_Form_Data']);
-            add_action('wp_ajax_mcbSubmit_Form_AudienceId', [$this, 'mcbSubmit_Form_AudienceId']);
         }
 
         // The saved Mailchimp connection: [ API key, OAuth access token ], each '' when not set.
