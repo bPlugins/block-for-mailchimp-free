@@ -148,7 +148,7 @@ This plugin connects to the services below. Nothing is sent to any of them until
 = Mailchimp API =
 Mailchimp stores your audience and its subscribers.
 
-* **Connecting your account and loading your audiences** — when a site administrator signs in with Mailchimp or enters an API key in the block editor, the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists. Only users who can manage options can do this.
+* **Connecting your account and loading your audiences** — once a site administrator has signed in with Mailchimp or entered an API key, each time a form is opened in the block editor the site sends the access token or API key to `login.mailchimp.com` and `<data-centre>.api.mailchimp.com` to read your audience lists for the audience drop-down. Only users who can manage options can do this.
 * **Subscribing a visitor** — when any visitor submits a form, the site sends the email address, first name, and last name they typed to `<data-centre>.api.mailchimp.com`, with your access token or API key, to add them to the audience you chose.
 * [Mailchimp Terms of Use](https://mailchimp.com/legal/terms/) · [Intuit Mailchimp Privacy Statement](https://www.intuit.com/privacy/statement/)
 
