@@ -25,11 +25,7 @@ export const dashboardInfo = (info) => {
             docs: 'https://bplugins.com/docs/mailchimp-block/',
             pricing: 'https://bplugins.com/products/mailchimp-block/#pricing',
         },
-        adminUrl,
-        startButton: {
-            label: __('Create a Form', 'block-for-mailchimp'),
-            url: 'wp-admin/post-new.php?post_type=block-for-mailchimp'
-        }
+        adminUrl
     }
 }
 
