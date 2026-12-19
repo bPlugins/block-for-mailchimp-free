@@ -2,6 +2,12 @@ $primaryColor: #4527a4;
 
 .wp-block-mcb-mailchimp {
 	width: 100%;
+
+	// Full width uses negative side margins to reach the edges; a fixed 100% width would stop it short on the right.
+	&.alignfull {
+		width: auto;
+	}
+
 	// display: flex;
 
 	* {

@@ -32,7 +32,7 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS(`${formElement} .submitBtn button`, btnTypo)?.styles}
 		${getTypoCSS(`${formElement} .noticeElement > p`, messageTypo)?.styles}
 
-		${mainEle} {
+		${mainEle}:not(.alignfull) {
 			width:100%;
 		}
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Block for Mailchimp – Add Email Subscription Forms and Collect Leads
  * Description: Connect your Mailchimp with your WordPress.
- * Version: 1.1.20
+ * Version: 1.1.21
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -23,7 +23,7 @@ if ( function_exists( 'mcb_fs' ) || class_exists( 'BPBFM_Plugin' ) ) {
 }
 
 // Constant
-define( 'BPBFM_PLUGIN_VERSION', '1.1.20' );
+define( 'BPBFM_PLUGIN_VERSION', '1.1.21' );
 define( 'BPBFM_DIR', plugin_dir_url( __FILE__ ) );
 define( 'BPBFM_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BPBFM_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );

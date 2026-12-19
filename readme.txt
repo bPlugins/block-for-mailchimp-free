@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, mailchimp, email, marketing, newsletter
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.1.20
+Stable tag: 1.1.21
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -226,6 +226,9 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 
 == Changelog ==
 
+= 1.1.21 - 19 December, 2026 =
+* Fix: A form set to Full width now spans the full width of the page and the editor, like other full-width blocks.
+
 = 1.1.20 - 18 December, 2026 =
 * Security: The subscribe form now accepts only a valid Mailchimp audience ID, so a request can no longer reach any other Mailchimp endpoint.
 * Security: The subscribe form now adds an email only to the audience chosen for that form, not to any other list in the connected Mailchimp account.
@@ -348,6 +351,9 @@ Please report security bugs found in the source code of the Block for Mailchimp 
 
 == Upgrade Notice ==
 
+= 1.1.21 =
+Security update: please update. Includes every change from 1.1.20: Google Fonts are no longer loaded, and the shortcode is now `[bpbfm-block]` (the old `[mcb-block]` still works). Full-width forms now span the page.
+
 = 1.1.20 =
 Security update: please update. Google Fonts are no longer loaded, and the shortcode is now `[bpbfm-block]` (the old `[mcb-block]` still works).
 
@@ -356,13 +362,13 @@ Security update: please update. Google Fonts are no longer loaded, and the short
 
 The built files in `build/` are compiled from the source code in these public repositories:
 
-* **Plugin:** [github.com/bPlugins/block-for-mailchimp-free](https://github.com/bPlugins/block-for-mailchimp-free), tag `1.1.20`
+* **Plugin:** [github.com/bPlugins/block-for-mailchimp-free](https://github.com/bPlugins/block-for-mailchimp-free), tag `1.1.21`
 * **bpl-tools** (shared editor and dashboard components): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), tag `v2.3.0`
 
 = Build from source =
 
 1. Clone both repositories side by side, so that `bpl-tools` sits next to the plugin folder:
-   `git clone --branch 1.1.20 https://github.com/bPlugins/block-for-mailchimp-free.git block-for-mailchimp`
+   `git clone --branch 1.1.21 https://github.com/bPlugins/block-for-mailchimp-free.git block-for-mailchimp`
    `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools`
 2. In the `block-for-mailchimp` folder, run `npm ci` and then `npm run build` (Node.js 20 or newer). Nothing needs to be installed in `bpl-tools`: the packages it imports come from the plugin's `package-lock.json`. If `bpl-tools` is somewhere else, set `BPL_TOOLS_PATH` to its folder before building.
 3. The compiled files are written to `build/`.

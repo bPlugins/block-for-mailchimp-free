@@ -165,6 +165,11 @@ export const welcomeInfo = (adminUrl) => ({
     loadMoreLabel: 'View More Changelogs',
     changelogs: [
         {
+            version: '1.1.21 - 19 December, 2026',
+            type: 'fix',
+            list: ['<strong>Fix</strong>Full-width forms now span the full width of the page and the editor;']
+        },
+        {
             version: '1.1.20 - 18 December, 2026',
             type: 'update',
             list: [
