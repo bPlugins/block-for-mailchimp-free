@@ -143,7 +143,7 @@ Every form is fully responsive and easy to customize. You can choose a layout, a
 
 == External services ==
 
-This plugin connects to the services below. Nothing is sent to any of them until the action described for that service happens.
+This plugin connects to the services below. Nothing is sent to any of them until the action described for that service happens. Every request the site itself sends carries WordPress's standard User-Agent, which contains your site's address and WordPress version.
 
 = Mailchimp API =
 Mailchimp stores your audience and its subscribers.
@@ -155,7 +155,7 @@ Mailchimp stores your audience and its subscribers.
 = bPlugins sign-in relay (api.bplugins.com) =
 Mailchimp sign-in (OAuth) goes through a small service run by bPlugins, the plugin's author.
 
-* When a site administrator clicks **Sign in with Mailchimp**, a popup opens `api.bplugins.com/mailchimp-auth/` with a random one-time code. After the administrator approves access on Mailchimp, the site sends that code to `api.bplugins.com/wp-json/mailchimp/v1/get-token/` and receives the Mailchimp access token, which then passes through the bPlugins server. Nothing else from your site is sent.
+* When a site administrator clicks **Sign in with Mailchimp**, a popup opens `api.bplugins.com/mailchimp-auth/` in the administrator's browser with a random one-time code. Like any web page, this lets bPlugins see the administrator's IP address and browser, and the browser also tells it your site's address (the page the popup was opened from). After the administrator approves access on Mailchimp, the site sends that code to `api.bplugins.com/wp-json/mailchimp/v1/get-token/` and receives the Mailchimp access token, which then passes through the bPlugins server. That request carries WordPress's standard User-Agent (your site's address and WordPress version). Apart from the code and the User-Agent, nothing else from your site is sent.
 * [bPlugins Terms of Service](https://bplugins.com/terms/) · [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/)
 
 = Links to other sites =
