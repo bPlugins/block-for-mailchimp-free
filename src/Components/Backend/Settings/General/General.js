@@ -47,7 +47,7 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
                 setAttributes({ layout: { ...layout, placement: val }, ...checkLayout(val, theme) })
             }} />
 
-            <Notice status='premium' isIcon={true}>{__('Placement auto popup, floating top, floating bottom options are available in the Premium version.', 'block-for-mailchimp')}</Notice>
+            <Notice status='info'>{__('Placement auto popup, floating top, floating bottom options are available in the Premium version.', 'block-for-mailchimp')}</Notice>
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Button', 'block-for-mailchimp')} initialOpen={false}>
@@ -110,7 +110,7 @@ const General = ({ setAttributes, updateObject, audienceOpt, config, elements, c
                 </>
             }
 
-            <Notice status='premium' isIcon={true}>{__('More themes and design options are available in the Premium version.', 'block-for-mailchimp')}</Notice>
+            <Notice status='info'>{__('More themes and design options are available in the Premium version.', 'block-for-mailchimp')}</Notice>
         </PanelBody>
     </>
 

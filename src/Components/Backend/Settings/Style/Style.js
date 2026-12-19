@@ -35,7 +35,7 @@ const Style = ({ themeWidthDevice, setThemeWidthDevice, updateObject, setAttribu
 
                 <ColorControl className="mb10" label={__('Color', 'block-for-mailchimp')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} />
 
-                <Notice status='premium' isIcon={true}>{__('Label margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
+                <Notice status='info'>{__('Label margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
             </PanelBody>}
 
         {elements?.desc &&
@@ -44,7 +44,7 @@ const Style = ({ themeWidthDevice, setThemeWidthDevice, updateObject, setAttribu
 
                 <ColorControl className="mb10" label={__('Color', 'block-for-mailchimp')} value={descColor} onChange={val => setAttributes({ descColor: val })} />
 
-                <Notice status='premium' isIcon={true}>{__('Description margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
+                <Notice status='info'>{__('Description margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
             </PanelBody>}
 
 
@@ -76,7 +76,7 @@ const Style = ({ themeWidthDevice, setThemeWidthDevice, updateObject, setAttribu
             <BorderControl className='mt10 mb10' label={__('Border', 'block-for-mailchimp')} value={btnBorder}
                 onChange={(val) => { setAttributes({ btnBorder: val }) }} />
 
-            <Notice status='premium' isIcon={true}>{__('Button margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
+            <Notice status='info'>{__('Button margin settings are available in the Premium version.', 'block-for-mailchimp')}</Notice>
         </PanelBody>
 
         <PanelBody className='bPlPanelBody' title={__('Message', 'block-for-mailchimp')} initialOpen={false}>
